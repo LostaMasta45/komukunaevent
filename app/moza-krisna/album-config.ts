@@ -1,5 +1,4 @@
-// Tambahkan link Fotoshare Moza & Krisna di sini saat sudah tersedia.
-export const ALBUM_URL: string = '';
+export const ALBUM_URL: string = 'https://fotoshare.co/e/PQHgky7MHmH8oSVQAWilQ';
 export const ALBUM_EMBED_URL = ALBUM_URL ? `${ALBUM_URL}?embed=1` : '';
 
 export type SessionMedia = {
