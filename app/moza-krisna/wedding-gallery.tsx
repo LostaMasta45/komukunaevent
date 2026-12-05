@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Bookmark, Camera, Check, Copy, Download, Heart, House, Image as ImageIcon, Maximize2, MessageCircle, Minimize2, Moon, Share2, Sparkles, Sun, X } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
-import NativeAlbum from './native-album';
+import NativeAlbum, { type AlbumActivity } from './native-album';
+import PortfolioShowcase from './portfolio-showcase';
+import StudioPrompt from './studio-prompt';
 import WeddingWelcome from './wedding-welcome';
 import BrandLogo from '@/components/branding/BrandLogo';
 import BrandFavicon from '@/components/branding/BrandFavicon';
@@ -39,7 +40,13 @@ export default function WeddingGallery() {
   const [copied, setCopied] = useState(false);
   const [notice, setNotice] = useState('');
   const [activeSection, setActiveSection] = useState<'album' | 'galeri' | null>('album');
+  const [downloadCount, setDownloadCount] = useState(0);
+  const [albumActivity, setAlbumActivity] = useState<AlbumActivity>({ previewOpen: false, downloading: false });
 
+  const handleDownloadReady = useCallback(() => setDownloadCount((count) => count + 1), []);
+  const handleAlbumInteraction = useCallback((activity: AlbumActivity) => {
+    setAlbumActivity(activity);
+  }, []);
 
   useEffect(() => {
     try {
@@ -147,7 +154,7 @@ export default function WeddingGallery() {
     const url = window.location.href.split('#')[0];
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Moza & Krisna — Our Happy Moments', text: `Kenangan pernikahan Moza & Krisna, ${WEDDING_EVENT.dateLabel}. Temukan dan simpan fotomu. ${WEDDING_EVENT.hashtag}`, url });
+        await navigator.share({ title: 'Moza & Krisna — Our Happy Moments', text: `Kenangan pernikahan Moza & Krisna, ${WEDDING_EVENT.dateLabel}. Temukan dan simpan fotomu.${WEDDING_EVENT.hashtag ? ` ${WEDDING_EVENT.hashtag}` : ''}`, url });
         return;
       } catch (error) {
         if (error instanceof Error && error.name === 'AbortError') return;
@@ -215,7 +222,7 @@ export default function WeddingGallery() {
             <div className={styles.eyebrow}><span />THE WEDDING OF<span /></div>
             <h1 id="couple-title" className={styles.names} ref={heroTitleRef} tabIndex={-1}>Moza <i>&</i> Krisna</h1>
             <span className={styles.heroDivider} aria-hidden="true" />
-            <div className={styles.eventDetails}><time dateTime={WEDDING_EVENT.date}>{WEDDING_EVENT.dateLabel}</time><span aria-hidden="true">·</span><span>{WEDDING_EVENT.hashtag}</span></div>
+            <div className={styles.eventDetails}><time dateTime={WEDDING_EVENT.date}>{WEDDING_EVENT.dateLabel}</time>{WEDDING_EVENT.hashtag && <><span aria-hidden="true">·</span><span>{WEDDING_EVENT.hashtag}</span></>}</div>
             <p className={styles.heroCaption}>Satu hari istimewa,<br />seribu kenangan yang tersimpan.</p>
             <a href="#galeri" className={styles.primaryButton} onClick={() => galleryRef.current?.focus({ preventScroll: true })}>Temukan Fotomu<ArrowDown size={16} aria-hidden="true" /></a>
             <div className={styles.heroFootnote}><Heart size={14} aria-hidden="true" />Terima kasih telah berbagi bahagia.</div>
@@ -233,27 +240,26 @@ export default function WeddingGallery() {
                 {canFullscreen && <button type="button" onClick={toggleFullscreen} className={styles.iconButton} aria-label={fullscreen ? 'Keluar layar penuh' : 'Tampilkan galeri layar penuh'} title={fullscreen ? 'Keluar layar penuh' : 'Layar penuh'}>{fullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}</button>}
               </div>
             </div>
-            <NativeAlbum />
+            <NativeAlbum onDownloadReady={handleDownloadReady} onInteractionChange={handleAlbumInteraction} />
 
           </section>
 
           <aside className={styles.discoveryCard} aria-labelledby="discovery-title">
-            <div className={styles.discoveryVisual} aria-hidden="true">
-              <span className={styles.discoveryVisualLabel}>GOOD PEOPLE. GREAT MEMORIES.</span>
-              <div className={styles.discoveryCrowd}><Image src="/komukuna-event/process/exp-crowd.JPG" alt="" fill sizes="(max-width: 767px) 280px, 360px" /></div>
-              <div className={styles.discoveryPrint}><div><Image src="/komukuna-event/process/exp-print.jpg" alt="" fill sizes="(max-width: 767px) 140px, 180px" /></div><span>A LITTLE JOY TO KEEP.</span></div>
-              <span className={styles.discoveryVisualNote}><Camera size={14} />Cuplikan portofolio Komukuna</span>
-              <Sparkles className={styles.discoverySparkle} size={28} strokeWidth={1} />
-            </div>
+            <PortfolioShowcase />
             <div className={styles.discoveryStory}>
-              <span className={styles.sectionEyebrow}>BERSAMA KOMUKUNA BOOTH</span>
-              <h2 id="discovery-title">Bawa keseruannya<br /><em>ke acaramu.</em></h2>
-              <p>Photobooth untuk momen seru dan kenangan yang bisa dibawa pulang.</p>
+              <span className={styles.sectionEyebrow}>DI BALIK SETIAP SENYUM · KOMUKUNA BOOTH</span>
+              <h2 id="discovery-title">Momen hangat hari ini,<br /><em>bisa hadir di acaramu.</em></h2>
+              <p>Lighting studio, cetak instan dalam hitungan detik, dan galeri digital real-time—dirancang menyatu dengan estetika acaramu.</p>
+              <ul className={styles.showcaseSpecs} aria-label="Keunggulan Komukuna Booth">
+                <li>Cetak Instan 10 Detik</li>
+                <li>Galeri Live HD</li>
+                <li>Custom Frame Acara</li>
+              </ul>
               <div className={styles.discoveryLinks}>
-                <Link href="/portofolio" className={styles.discoveryPortfolio}><Camera size={21} strokeWidth={1.5} aria-hidden="true" /><span><strong>Lihat portofolio</strong><small>Inspirasi dari acara sebelumnya.</small></span><ArrowUpRight size={20} aria-hidden="true" /></Link>
-                <Link href={STUDIO_PATH} className={styles.discoveryHome}><Sparkles size={21} strokeWidth={1.5} aria-hidden="true" /><span><strong>Pilihan layanan</strong><small>Temukan booth untuk acaramu.</small></span><ArrowUpRight size={20} aria-hidden="true" /></Link>
+                <Link href="/portofolio" className={styles.discoveryPortfolio}><Camera size={20} strokeWidth={1.5} aria-hidden="true" /><span><strong>Lihat portofolio acara</strong><small>Inspirasi dari pernikahan &amp; acara sebelumnya.</small></span><ArrowUpRight size={19} aria-hidden="true" /></Link>
+                <Link href={STUDIO_PATH} className={styles.discoveryHome}><Sparkles size={20} strokeWidth={1.5} aria-hidden="true" /><span><strong>Jelajahi pilihan booth</strong><small>Photobooth &amp; videobooth sesuai konsep acaramu.</small></span><ArrowUpRight size={19} aria-hidden="true" /></Link>
               </div>
-              <span className={styles.discoverySignoff}>Acara berikutnya, ceritamu.</span>
+              <span className={styles.discoverySignoff}>Acara berikutnya, giliran ceritamu.</span>
             </div>
           </aside>
 
@@ -285,7 +291,7 @@ export default function WeddingGallery() {
         </div>
       </main>
 
-      <footer className={styles.footer}><span>{WEDDING_EVENT.hashtag}<span aria-hidden="true">♡</span><time dateTime={WEDDING_EVENT.date}>{WEDDING_EVENT.dateLabel}</time></span><Link href="/" className={styles.footerBrand} aria-label="Captured with love by Komukuna Studio, kunjungi beranda"><span>Captured with love by</span><BrandLogo surface={darkMode ? 'dark' : 'light'} className={styles.footerLogo} sizes="88px" /><ArrowUpRight size={15} aria-hidden="true" /></Link></footer>
+      <footer className={styles.footer}><span>{WEDDING_EVENT.hashtag && <>{WEDDING_EVENT.hashtag}<span aria-hidden="true">♡</span></>}<time dateTime={WEDDING_EVENT.date}>{WEDDING_EVENT.dateLabel}</time></span><Link href="/" className={styles.footerBrand} aria-label="Captured with love by Komukuna Studio, kunjungi beranda"><span>Captured with love by</span><BrandLogo surface={darkMode ? 'dark' : 'light'} className={styles.footerLogo} sizes="88px" /><ArrowUpRight size={15} aria-hidden="true" /></Link></footer>
 
       <nav className={styles.mobileNav} aria-label="Navigasi cepat album">
         <a href="#cerita" className={styles.dockItem} data-active={activeSection === 'album' || undefined} aria-current={activeSection === 'album' ? 'location' : undefined} aria-label="Album, kembali ke cerita Moza dan Krisna" onClick={() => heroTitleRef.current?.focus({ preventScroll: true })}><span className={styles.dockIcon}><Heart size={21} strokeWidth={1.7} aria-hidden="true" /></span><span>Album</span></a>
@@ -294,6 +300,13 @@ export default function WeddingGallery() {
         <Link href="/portofolio" prefetch={false} className={styles.dockItem} aria-label="Portofolio, lihat karya Komukuna Booth"><span className={styles.dockIcon}><Sparkles size={21} strokeWidth={1.7} aria-hidden="true" /></span><span>Portofolio</span></Link>
         <button type="button" className={styles.dockItem} onClick={shareAlbum} aria-label="Bagikan album Moza dan Krisna" aria-expanded={shareOpen && !savingStudio}><span className={styles.dockIcon}><Share2 size={21} strokeWidth={1.7} aria-hidden="true" /></span><span>Bagikan</span></button>
       </nav>
+
+      {WEDDING_EVENT.postDownloadPrompt.enabled && (
+        <StudioPrompt
+          triggerCount={downloadCount}
+          blocked={welcomeOpen || shareOpen || albumActivity.downloading}
+        />
+      )}
 
       {shareOpen && <div className={styles.modalBackdrop} onClick={(event) => { if (event.target === event.currentTarget) setShareOpen(false); }}>
         <div className={styles.shareDialog} role="dialog" aria-modal="true" aria-labelledby="share-title" aria-describedby="share-description" data-share-dialog>

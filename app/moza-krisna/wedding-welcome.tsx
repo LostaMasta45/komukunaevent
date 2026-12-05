@@ -8,8 +8,13 @@ import styles from './wedding-welcome.module.css';
 
 type Phase = 'idle' | 'loading' | 'charged' | 'opening' | 'reveal';
 
-// This percentage describes the opening sequence, not the network request.
-// Updating these nodes directly keeps the envelope and gallery out of each tick.
+const PROGRESS_DURATION_MS = 2000;
+const CHARGED_HOLD_MS = 220;
+const ENVELOPE_HOLD_MS = 620;
+const REVEAL_DURATION_MS = 380;
+
+// Smooth 1-100% progress driven by rAF for exact 2s pacing across 60/120Hz displays.
+// Direct DOM updates avoid re-rendering the envelope tree on every frame.
 function OpeningProgress({ running, onComplete }: { running: boolean; onComplete: () => void }) {
   const numberRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
@@ -17,22 +22,40 @@ function OpeningProgress({ running, onComplete }: { running: boolean; onComplete
 
   useEffect(() => {
     if (!running) return;
-    let value = 1;
-    const paint = () => {
-      if (numberRef.current) numberRef.current.textContent = `${value}%`;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${value / 100})`;
-      progressRef.current?.setAttribute('aria-valuenow', String(value));
+    let rafId = 0;
+    let startTime: number | null = null;
+    let lastValue = 0;
+
+    const paint = (progress: number, value: number) => {
+      if (barRef.current) barRef.current.style.transform = `scaleX(${Math.max(0.01, progress)})`;
+      if (value !== lastValue) {
+        lastValue = value;
+        if (numberRef.current) numberRef.current.textContent = `${value}%`;
+        progressRef.current?.setAttribute('aria-valuenow', String(value));
+      }
     };
-    paint();
-    const interval = window.setInterval(() => {
-      value += 1;
-      paint();
-      if (value === 100) {
-        window.clearInterval(interval);
+
+    paint(0.01, 1);
+
+    const tick = (now: number) => {
+      if (startTime === null) startTime = now;
+      const elapsed = now - startTime;
+      const linear = Math.min(1, elapsed / PROGRESS_DURATION_MS);
+      // Gentle ease-out curve so 1->100% feels steady and refined over 2 seconds.
+      const eased = 1 - Math.pow(1 - linear, 2.2);
+      const value = Math.min(100, Math.max(1, Math.round(1 + eased * 99)));
+      paint(eased, value);
+
+      if (linear < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        paint(1, 100);
         onComplete();
       }
-    }, 28);
-    return () => window.clearInterval(interval);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
   }, [running, onComplete]);
 
   return (
@@ -75,42 +98,53 @@ export default function WeddingWelcome({ onEnter, onReveal, colorMode, themeCont
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     if (phase === 'charged') {
-      // Keep 100% visible before the seal or flap starts moving.
-      timer = setTimeout(() => setPhase('opening'), 700);
+      timer = setTimeout(() => setPhase('opening'), CHARGED_HOLD_MS);
     } else if (phase === 'reveal') {
-      timer = setTimeout(enter, 1000);
+      timer = setTimeout(enter, REVEAL_DURATION_MS);
     }
     return () => { if (timer) clearTimeout(timer); };
-  }, [phase, enter, reveal]);
+  }, [phase, enter]);
 
   useEffect(() => {
     if (phase !== 'opening') return;
     let cancelled = false;
     let holdTimer: ReturnType<typeof setTimeout> | undefined;
     const animations: Animation[] = [];
-    const play = (element: HTMLElement | null, frames: Keyframe[], duration: number) => {
+    const play = (element: HTMLElement | null, frames: Keyframe[], options: KeyframeAnimationOptions) => {
       if (!element) return Promise.resolve();
-      const animation = element.animate(frames, { duration, easing: 'cubic-bezier(.77, 0, .175, 1)', fill: 'forwards' });
+      const animation = element.animate(frames, { fill: 'forwards', ...options });
       animations.push(animation);
       return animation.finished;
     };
 
-    // Essential storytelling motion uses WAAPI: CSS reduced-motion resets must
-    // not skip the requested opening. Await actual finishes, not guessed delays.
+    // Deliberate, graceful envelope opening (~1.08s) plus a brief readable hold (~0.62s) on the card.
     async function openEnvelope() {
+      const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)';
+      const easeInOut = 'cubic-bezier(0.77, 0, 0.175, 1)';
+      const fold: Keyframe[] = [
+        { transform: 'perspective(1200px) rotateX(0deg)' },
+        { transform: 'perspective(1200px) rotateX(180deg)' },
+      ];
+
       await Promise.all([
-        play(sealRef.current, [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(16px)' }], 300),
-        play(headingRef.current, [{ opacity: 1 }, { opacity: 0 }], 300),
-        play(captionRef.current, [{ opacity: 1 }, { opacity: 0 }], 300),
+        play(sealRef.current, [{ opacity: 1, transform: 'translateY(0) scale(1)' }, { opacity: 0, transform: 'translateY(10px) scale(0.92)' }], { duration: 260, easing: easeOut }),
+        play(headingRef.current, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: easeOut }),
+        play(captionRef.current, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: easeOut }),
+        play(flapRef.current, fold, { duration: 640, delay: 80, easing: easeInOut }),
+        play(liningRef.current, fold, { duration: 640, delay: 80, easing: easeInOut }),
+        play(
+          letterRef.current,
+          [
+            { opacity: 0, transform: 'translateY(0)', offset: 0 },
+            { opacity: 1, transform: 'translateY(-35%)', offset: 0.35 },
+            { opacity: 1, transform: 'translateY(-100%)', offset: 1 },
+          ],
+          { duration: 660, delay: 420, easing: easeOut },
+        ),
       ]);
+
       if (cancelled) return;
-      const fold: Keyframe[] = [{ transform: 'perspective(1200px) rotateX(0deg)' }, { transform: 'perspective(1200px) rotateX(180deg)' }];
-      await Promise.all([play(flapRef.current, fold, 900), play(liningRef.current, fold, 900)]);
-      if (cancelled) return;
-      await play(letterRef.current, [{ opacity: 0, transform: 'translateY(0)' }, { opacity: 1, transform: 'translateY(-100%)' }], 1000);
-      if (cancelled) return;
-      // Give the fully extracted, sharp HTML card time to be read.
-      await new Promise<void>((resolve) => { holdTimer = setTimeout(resolve, 1200); });
+      await new Promise<void>((resolve) => { holdTimer = setTimeout(resolve, ENVELOPE_HOLD_MS); });
       if (!cancelled) reveal();
     }
 
@@ -120,7 +154,6 @@ export default function WeddingWelcome({ onEnter, onReveal, colorMode, themeCont
     return () => {
       cancelled = true;
       if (holdTimer) clearTimeout(holdTimer);
-      // Preserve the final card through the crossfade, including when skipped.
       for (const animation of animations) {
         const target = (animation.effect as KeyframeEffect | null)?.target;
         if (animation.playState === 'finished' && target instanceof HTMLElement && target.isConnected) animation.commitStyles();
@@ -159,7 +192,7 @@ export default function WeddingWelcome({ onEnter, onReveal, colorMode, themeCont
           <p className={styles.eyebrow}>THE WEDDING OF</p>
           <h1 id="welcome-title">Moza <em>&</em> Krisna</h1>
           <p className={styles.subtitle}>Sepucuk cinta, sejuta kenangan.</p>
-          <p className={styles.eventDetails}><time dateTime={WEDDING_EVENT.date}>{WEDDING_EVENT.dateLabel}</time><span aria-hidden="true">·</span><span>{WEDDING_EVENT.hashtag}</span></p>
+          <p className={styles.eventDetails}><time dateTime={WEDDING_EVENT.date}>{WEDDING_EVENT.dateLabel}</time>{WEDDING_EVENT.hashtag && <><span aria-hidden="true">·</span><span>{WEDDING_EVENT.hashtag}</span></>}</p>
         </div>
 
         <div className={styles.envelopeScene}>

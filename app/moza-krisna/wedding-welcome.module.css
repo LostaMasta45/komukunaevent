@@ -1,4 +1,4 @@
-﻿.welcome { position: fixed; inset: 0; z-index: 150; isolation: isolate; display: grid; place-items: center; overflow: hidden; overscroll-behavior: contain; padding: 90px 24px 72px; background: var(--color-wine-deep); color: var(--color-hero-text); font-family: var(--font-ui); --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1); opacity: 1; transition: opacity 1000ms var(--ease-in-out); }
+﻿.welcome { position: fixed; inset: 0; z-index: 150; isolation: isolate; display: grid; place-items: center; overflow: hidden; overscroll-behavior: contain; padding: 90px 24px 72px; background: var(--color-wine-deep); color: var(--color-hero-text); font-family: var(--font-ui); --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-in-out: cubic-bezier(.77, 0, .175, 1); opacity: 1; transition: opacity 380ms var(--ease-out); }
 .welcome *, .welcome *::before, .welcome *::after { box-sizing: border-box; }
 .welcome::after { content: ''; position: fixed; inset: 16px; z-index: -1; border: 1px solid var(--color-decoration); opacity: .22; pointer-events: none; }
 .welcome {
@@ -42,7 +42,7 @@
 .bottomline { bottom: 34px; }
 .skip { position: absolute; top: 24px; right: 32px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 12px; border: 0; background: transparent; color: var(--color-hero-text); font: inherit; font-size: 11px; cursor: pointer; }
 .composition { width: min(100%, 660px); text-align: center; }
-.heading { animation: fadeIn 700ms var(--ease-out) both; transition: opacity 300ms var(--ease-out); }
+.heading { animation: fadeIn 500ms var(--ease-out) both; transition: opacity 220ms var(--ease-out); }
 .eyebrow { margin: 0; font-size: 10px; letter-spacing: .34em; color: var(--color-decoration); }
 .heading h1 { margin: 14px 0 10px; font-family: var(--font-display); font-size: clamp(48px, 7vw, 82px); font-weight: 500; letter-spacing: -.045em; line-height: 1.05; }
 .heading em { color: var(--color-decoration); font-size: .78em; }
@@ -62,13 +62,13 @@
    Perspective belongs only to the flap, never to the text or its ancestors. */
 .shell { display: contents; }
 .envelopeBack { position: absolute; inset: 0; border-radius: 5px; background: var(--color-border); box-shadow: 0 20px 50px rgba(20, 0, 0, .25); }
-.flapInner { position: absolute; inset: 0; z-index: 1; background: var(--color-surface-alt); clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top center; transform: perspective(1200px) rotateX(0deg); transition: transform 850ms 180ms var(--ease-in-out); }
+.flapInner { position: absolute; inset: 0; z-index: 1; background: var(--color-surface-alt); clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top center; transform: perspective(1200px) rotateX(0deg); }
 .envelopeFront { position: absolute; inset: 0; z-index: 3; border-radius: 4px; background: linear-gradient(32deg, var(--color-border), var(--color-bg)); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
 .envelopeFront::after { content: ''; position: absolute; inset: 0; background: var(--color-surface-alt); clip-path: polygon(0 100%, 50% 42%, 100% 100%); }
 .envelopeFront::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 20%, rgba(255, 253, 252, .65) 48%, transparent 75%); animation: paperLight 3.8s -1.9s linear infinite; }
-.flap { position: absolute; inset: 0; z-index: 4; background: linear-gradient(175deg, var(--color-bg), var(--color-border)); clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top center; backface-visibility: hidden; transform: perspective(1200px) rotateX(0deg); transition: transform 850ms 180ms var(--ease-in-out); }
+.flap { position: absolute; inset: 0; z-index: 4; background: linear-gradient(175deg, var(--color-bg), var(--color-border)); clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top center; backface-visibility: hidden; transform: perspective(1200px) rotateX(0deg); }
 /* The card is outside the perspective layer; no rotation, zoom, or blur on glyphs. */
-.letter { position: absolute; inset: 7% 6% 4%; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-decoration-muted); border-radius: 3px; opacity: 0; transition: transform 1000ms 650ms var(--ease-in-out), opacity 200ms 650ms var(--ease-out); }
+.letter { position: absolute; inset: 7% 6% 4%; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-decoration-muted); border-radius: 3px; opacity: 0; }
 .letter::before { content: ''; position: absolute; inset: 7px; border: 1px solid var(--color-border); pointer-events: none; }
 .letter > svg { color: var(--color-primary); flex-shrink: 0; }
 .letterEyebrow { font-size: 10px; font-weight: 600; letter-spacing: .25em; color: var(--color-primary); }
@@ -76,30 +76,30 @@
 .letterNames i { color: var(--color-primary); }
 .divider { width: 110px; height: 14px; flex-shrink: 0; background: url('/moza-krisna/patterns/ornamental-divider.svg') center / contain no-repeat; }
 .letter p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--color-text); }
-.welcome .seal { position: absolute; z-index: 5; top: 40%; left: calc(50% - 32px); display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 3px double var(--color-decoration-muted); border-radius: 46% 54% 49% 51%; background: var(--welcome-seal-bg); color: var(--color-hero-text); box-shadow: 0 4px 8px rgba(57, 23, 22, .22), inset 0 0 0 4px var(--color-hero-bg); cursor: pointer; transition: transform 300ms var(--ease-out), opacity 250ms var(--ease-out); }
+.welcome .seal { position: absolute; z-index: 5; top: 40%; left: calc(50% - 32px); display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 3px double var(--color-decoration-muted); border-radius: 46% 54% 49% 51%; background: var(--welcome-seal-bg); color: var(--color-hero-text); box-shadow: 0 4px 8px rgba(57, 23, 22, .22), inset 0 0 0 4px var(--color-hero-bg); cursor: pointer; transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), box-shadow 180ms var(--ease-out); }
 .welcome .seal span { font-family: var(--font-display); font-size: 25px; font-weight: 500; letter-spacing: -1px; }
 .seal::before, .seal::after { content: ''; position: absolute; inset: -7px; border: 1px solid var(--color-decoration-muted); border-radius: 50%; pointer-events: none; opacity: 0; animation: sealRipple 3.2s linear infinite; }
 .seal::after { animation-delay: -1.6s; }
 .seal i { font-size: 17px; margin-inline: 2px; color: var(--color-decoration); }
-.envelopeCaption { position: absolute; z-index: 4; bottom: 10%; left: 0; right: 0; display: grid; gap: 5px; color: var(--color-primary); transition: opacity 250ms var(--ease-out); }
+.envelopeCaption { position: absolute; z-index: 4; bottom: 10%; left: 0; right: 0; display: grid; gap: 5px; color: var(--color-primary); transition: opacity 200ms var(--ease-out); }
 .envelopeCaption > span:first-child { font-size: 9px; font-weight: 600; letter-spacing: .16em; }
 .envelopeCaption > span:last-child { font-family: var(--font-display); font-size: 23px; font-weight: 500; line-height: 1; }
 .envelopeShadow { display: block; position: absolute; bottom: -28px; left: 15%; width: 70%; height: 12px; border-radius: 50%; background: radial-gradient(ellipse, rgba(20, 0, 0, .3), transparent 70%); animation: shadowFloat 5.6s ease-in-out infinite; pointer-events: none; }
-.invitation { position: relative; z-index: 6; animation: fadeIn 700ms 120ms var(--ease-out) both; }
+.invitation { position: relative; z-index: 6; animation: fadeIn 500ms 80ms var(--ease-out) both; }
 .invitation > p { margin: 0 0 18px; font-size: 12px; color: var(--color-hero-text); }
-.openButton { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-width: 250px; min-height: 52px; padding: 14px 24px; border: 1px solid var(--color-decoration); border-radius: 100px; background: var(--color-bg); color: var(--color-primary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 160ms var(--ease-out), background 200ms ease; }
+.openButton { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-width: 250px; min-height: 52px; padding: 14px 24px; border: 1px solid var(--color-decoration); border-radius: 100px; background: var(--color-bg); color: var(--color-primary); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 160ms var(--ease-out), background 180ms ease; }
 .openButton:not([aria-disabled='true']):active { transform: scale(.97); }
 .welcome :is(button):focus-visible { outline: 2px solid var(--color-decoration); outline-offset: 6px; }
-.progressSlot { width: min(100%, 280px); height: 48px; margin: 16px auto 0; opacity: 0; transition: opacity 250ms var(--ease-out); }
-.progressSlot[data-visible='true'] { opacity: 1; }
+.progressSlot { width: min(100%, 280px); height: 48px; margin: 16px auto 0; opacity: 0; transform: translateY(6px); transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out); }
+.progressSlot[data-visible='true'] { opacity: 1; transform: translateY(0); }
 .progressHeading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 9px; font-size: 9px; letter-spacing: .15em; color: var(--color-decoration); }
 .percentage { min-width: 50px; text-align: right; font-size: 19px; font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--color-hero-text); line-height: 1; }
-.progressTrack { height: 2px; overflow: hidden; background: rgba(217, 188, 142, .2); border-radius: 2px; }
-.progressFill { display: block; height: 100%; width: 100%; transform: scaleX(.01); transform-origin: left; background: var(--color-decoration); transition: transform 60ms linear; }
+.progressTrack { position: relative; height: 3px; overflow: hidden; background: rgba(227, 231, 198, .22); border-radius: 999px; }
+.progressFill { display: block; height: 100%; width: 100%; border-radius: 999px; transform: scaleX(.01); transform-origin: left; background: linear-gradient(90deg, var(--color-decoration) 0%, #FFFEF3 100%); will-change: transform; }
 .hint { display: block; min-height: 20px; margin-top: 6px; font-size: 11px; color: var(--color-hero-text); }
 .welcome .openButton { font-size: 13px; font-weight: 600; }
 .welcome .skip { font-size: 11px; }
-.welcome[data-phase='charged'] .seal { box-shadow: 0 0 0 6px rgba(217, 188, 142, .12), inset 0 0 0 4px var(--color-hero-bg); }
+.welcome[data-phase='charged'] .seal { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(227, 231, 198, .22), inset 0 0 0 4px var(--color-hero-bg); }
 .welcome:is([data-phase='opening'], [data-phase='reveal']) .seal { pointer-events: none; }
 .welcome:is([data-phase='opening'], [data-phase='reveal']) .heading { animation: none; }
 .welcome:is([data-phase='opening'], [data-phase='reveal']) :is(.seal, .heading, .envelopeCaption, .flap, .flapInner, .letter) { transition: none !important; }
@@ -149,7 +149,7 @@
   .welcome .envelopeFloat { animation: envelopeLiftReduced 5.6s ease-in-out infinite !important; }
   .welcome .envelopeDrift { animation: envelopeDriftReduced 5.6s -1.4s ease-in-out infinite !important; }
   .welcome .envelopeShadow { animation: shadowFloat 5.6s ease-in-out infinite !important; }
-  .welcome[data-phase] { transition: opacity 250ms linear !important; }
+  .welcome[data-phase] { transition: opacity 280ms linear !important; }
 }
 
 /* Keep the original envelope composition within shorter phone viewports. */

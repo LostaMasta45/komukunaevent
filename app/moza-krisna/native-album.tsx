@@ -250,9 +250,11 @@ function ConnectedAlbum({ onDownloadReady, onInteractionChange, onPreviewPhotos 
 
         if (successCount === 0) {
           throw new Error('Unduhan belum berhasil. Silakan coba lagi.');
-        } else if (successCount < items.length) {
+        }
+        if (successCount < items.length) {
           setDownloadError(`${successCount} dari ${items.length} berkas berhasil diunduh. Beberapa berkas belum berhasil.`);
-        } else if (!controller.signal.aborted) {
+        }
+        if (!controller.signal.aborted) {
           onDownloadReady?.();
         }
       } else {

@@ -1,5 +1,5 @@
 .page { min-height: 100svh; background: var(--color-bg); color: var(--color-text); font-family: var(--font-ui); font-size: 15px; line-height: 1.7; }
-.albumContent { opacity: 0; transition: opacity 280ms cubic-bezier(.23, 1, .32, 1); }
+.albumContent { opacity: 0; transition: opacity 260ms cubic-bezier(.23, 1, .32, 1); }
 .albumContent[data-visible='true'] { opacity: 1; }
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 .page ::selection { background: var(--color-surface-alt); color: var(--color-text); }
@@ -77,37 +77,72 @@
 .gallerySection:fullscreen .galleryHeading p, .gallerySection:fullscreen .sectionEyebrow { display: none; }
 .heroStudioLink { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px 8px; min-height: 44px; margin-top: 8px; color: var(--color-hero-text); font-size: 11px; }
 .heroStudioLink > span { display: inline-flex; align-items: center; gap: 3px; color: var(--color-decoration); text-decoration: underline; text-underline-offset: 3px; }
-.discoveryCard { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); margin-top: 32px; overflow: hidden; border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-surface); }
-.discoveryVisual { position: relative; isolation: isolate; min-height: 380px; overflow: hidden; background: var(--color-wine-deep); color: var(--color-hero-text); }
-.discoveryVisual::before { content: ''; position: absolute; inset: 12px; z-index: -1; border: 1px solid var(--color-decoration); border-radius: 14px; opacity: .25; }
-.discoveryVisualLabel { position: absolute; top: 28px; left: 28px; right: 28px; font-size: 9px; letter-spacing: .18em; color: var(--color-decoration); }
-.discoveryCrowd { position: absolute; top: 24%; left: 8%; width: 73%; aspect-ratio: 4 / 3; border: 6px solid var(--color-bg); border-bottom-width: 22px; border-radius: 2px; transform: rotate(-7deg); box-shadow: 0 12px 28px rgba(21, 15, 3, .2); }
-.discoveryCrowd img { object-fit: cover; }
-.discoveryPrint { position: absolute; bottom: 14%; right: 8%; width: 36%; padding: 6px 6px 10px; border-radius: 2px; background: var(--color-bg); transform: rotate(9deg); box-shadow: 0 10px 24px rgba(21, 15, 3, .25); }
-.discoveryPrint > div { position: relative; aspect-ratio: 3 / 4; }
-.discoveryPrint img { object-fit: cover; object-position: center 70%; }
-.discoveryPrint > span { display: block; margin-top: 8px; text-align: center; font-size: 6px; letter-spacing: .1em; color: var(--color-text); }
-.discoveryVisualNote { position: absolute; bottom: 25px; left: 28px; right: 28px; display: inline-flex; align-items: center; gap: 8px; font-size: 10px; }
-.discoverySparkle { position: absolute; top: 18%; right: 10%; color: var(--color-decoration); }
-.discoveryStory { padding: 36px; min-width: 0; }
-.discoveryStory .sectionEyebrow { font-size: 9px; letter-spacing: .13em; }
-.discoveryStory h2 { margin: 14px 0 16px; font-family: var(--font-display); font-size: clamp(34px, 3.7vw, 48px); font-weight: 500; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; }
+
+/* Editorial Keepsake Showcase Slider (below album) */
+.discoveryCard { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); margin-top: 36px; overflow: hidden; border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-surface); box-shadow: var(--shadow-card); }
+.showcaseVisual { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 24px; background: linear-gradient(155deg, #323F29 0%, #222B1C 100%); color: #F9F7EF; overflow: hidden; }
+.showcaseVisual::before { content: ''; position: absolute; inset: 12px; z-index: -1; border: 1px solid rgba(221, 227, 184, .2); border-radius: 16px; pointer-events: none; }
+.showcaseVisual::after { content: ''; position: absolute; right: -24px; bottom: -24px; width: 180px; height: 180px; z-index: -1; background: url('/moza-krisna/patterns/botanical-outline.svg') no-repeat center / contain; opacity: .14; pointer-events: none; }
+.showcaseHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 4px; }
+.showcaseLabel { font-size: 9px; font-weight: 600; letter-spacing: .22em; color: #DDE3B8; }
+.showcaseIndex { font-family: var(--font-display); font-size: 15px; font-style: italic; font-variant-numeric: tabular-nums; color: rgba(221, 227, 184, .82); }
+.showcaseViewport { position: relative; flex: 1; display: flex; min-height: 286px; overflow: hidden; border-radius: 14px; }
+.showcaseTrack { display: flex; width: 100%; will-change: transform; }
+.showcaseSlide { flex: 0 0 100%; width: 100%; min-width: 100%; padding-inline: 1px; }
+.showcaseGrid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 12px; align-items: stretch; width: 100%; height: 100%; min-height: 286px; }
+.showcaseMainFrame, .showcasePrintFrame { position: relative; margin: 0; overflow: hidden; border: 1px solid rgba(221, 227, 184, .26); background: #1B2316; transition: transform 220ms cubic-bezier(.23, 1, .32, 1), border-color 220ms ease; }
+.showcaseMainFrame { border-radius: 88px 88px 14px 14px; min-height: 286px; }
+.showcaseMainFrame img { object-fit: cover; }
+.showcaseMainFrame::after, .showcasePrintFrame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(20, 27, 16, .62) 100%); pointer-events: none; }
+.showcaseSideStack { display: grid; grid-template-rows: minmax(0, 1.38fr) auto; gap: 12px; min-width: 0; }
+.showcasePrintFrame { border-radius: 14px; min-height: 176px; }
+.showcasePrintFrame img { object-fit: cover; }
+.showcaseTag { position: absolute; left: 10px; bottom: 10px; z-index: 1; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(249, 247, 239, .24); background: rgba(24, 31, 19, .72); backdrop-filter: blur(6px); color: #F9F7EF; font-size: 8.5px; font-weight: 600; letter-spacing: .14em; }
+.showcasePlaque { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 14px 15px; border-radius: 14px; border: 1px solid rgba(221, 227, 184, .24); background: rgba(249, 247, 239, .06); color: #F9F7EF; }
+.showcasePlaque svg { color: #DDE3B8; margin-bottom: 4px; }
+.showcasePlaque strong { font-family: var(--font-display); font-size: 24px; font-style: italic; font-weight: 500; line-height: 1.05; color: #FFFEF3; }
+.showcasePlaque span { font-size: 10.5px; color: #DDE3B8; line-height: 1.4; }
+.showcaseProgressTrack { position: relative; height: 2px; margin-inline: 4px; overflow: hidden; border-radius: 999px; background: rgba(221, 227, 184, .18); }
+.showcaseProgressFill { display: block; width: 100%; height: 100%; transform-origin: left; border-radius: 999px; background: linear-gradient(90deg, rgba(221, 227, 184, .55) 0%, #FFFEF3 100%); will-change: transform; }
+.showcaseFooter { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px 0; }
+.showcaseCaption { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-size: 11px; color: rgba(249, 247, 239, .9); }
+.showcaseCaption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.showcaseControls { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.showcaseDots { display: inline-flex; align-items: center; gap: 5px; }
+.showcaseDot { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px; background: rgba(221, 227, 184, .34); transition: width 220ms cubic-bezier(.23, 1, .32, 1), background 180ms ease; }
+.showcaseDot[data-active='true'] { width: 18px; background: #DDE3B8; }
+.showcaseNavButtons { display: inline-flex; align-items: center; gap: 6px; }
+.showcaseNavBtn { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid rgba(221, 227, 184, .3); border-radius: 50%; background: rgba(249, 247, 239, .06); color: #F9F7EF; transition: background 180ms ease, border-color 180ms ease, transform 150ms cubic-bezier(.23, 1, .32, 1); }
+.showcaseNavBtn:active { transform: scale(.94); }
+.showcaseVisual :is(button):focus-visible { outline: 2px solid #DDE3B8; outline-offset: 2px; }
+.discoveryStory { display: flex; flex-direction: column; justify-content: center; padding: 36px 38px; min-width: 0; }
+.discoveryStory .sectionEyebrow { font-size: 9.5px; letter-spacing: .16em; }
+.discoveryStory h2 { margin: 12px 0 14px; font-family: var(--font-display); font-size: clamp(32px, 3.4vw, 44px); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 .discoveryStory h2 em { color: var(--color-text); font-weight: 400; }
-.discoveryStory > p { max-width: 470px; font-size: 14px; line-height: 1.75; color: var(--color-text-muted); }
-.discoveryLinks { display: grid; gap: 10px; margin-top: 24px; }
-.discoveryLinks > a { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border: 1px solid var(--color-border); border-radius: 14px; transition: background 180ms ease, border-color 180ms ease; }
+.discoveryStory > p { max-width: 470px; margin: 0; font-size: 14px; line-height: 1.72; color: var(--color-text-muted); }
+.showcaseSpecs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; list-style: none; }
+.showcaseSpecs li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-text-secondary); font-size: 11px; font-weight: 500; }
+.discoveryLinks { display: grid; gap: 10px; margin-top: 22px; }
+.discoveryLinks > a { display: flex; align-items: center; gap: 14px; min-height: 70px; padding: 13px 16px; border: 1px solid var(--color-border); border-radius: 14px; transition: background 180ms ease, border-color 180ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1); }
 .discoveryLinks > a > span { flex: 1; min-width: 0; }
 .discoveryLinks strong, .discoveryLinks small { display: block; }
-.discoveryLinks strong { font-size: 14px; font-weight: 600; line-height: 1.5; }
-.discoveryLinks small { margin-top: 3px; font-size: 11px; line-height: 1.6; }
+.discoveryLinks strong { font-size: 14px; font-weight: 600; line-height: 1.45; }
+.discoveryLinks small { margin-top: 2px; font-size: 11.5px; line-height: 1.5; }
 .discoveryLinks .discoveryPortfolio { color: var(--color-hero-text); background: var(--color-primary); border-color: var(--color-primary); }
-.discoveryPortfolio small { color: var(--color-hero-text); }
+.discoveryPortfolio small { color: rgba(249, 247, 239, .86); }
 .discoveryLinks .discoveryHome { color: var(--color-text); background: var(--color-bg); }
 .discoveryHome small { color: var(--color-text-muted); }
-.discoverySignoff { display: block; margin-top: 16px; color: var(--color-text-muted); font-size: 11px; line-height: 1.6; }
+.discoverySignoff { display: block; margin-top: 14px; color: var(--color-text-muted); font-size: 11px; line-height: 1.6; }
 .studioHome { min-height: 44px; color: var(--color-text); text-decoration: underline; text-underline-offset: 5px; transition: color .18s; }
 .studioHome:hover { color: var(--color-primary-hover); }
-@media (hover: hover) and (pointer: fine) { .discoveryPortfolio:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); } .discoveryHome:hover { background: var(--color-surface-alt); border-color: var(--color-primary); } }
+@media (hover: hover) and (pointer: fine) {
+  .showcaseMainFrame:hover, .showcasePrintFrame:hover { transform: translateY(-2px); border-color: rgba(221, 227, 184, .5); }
+  .showcaseNavBtn:hover { background: rgba(249, 247, 239, .16); border-color: #DDE3B8; }
+  .showcaseDot:not([data-active='true']):hover { background: rgba(221, 227, 184, .65); }
+  .discoveryPortfolio:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); transform: translateY(-1px); }
+  .discoveryHome:hover { background: var(--color-surface-alt); border-color: var(--color-primary); transform: translateY(-1px); }
+}
+
 .guide { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; padding: 40px; margin-top: 32px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
 .guide h2 { font-size: 38px; line-height: 1.2; }
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; }
@@ -155,6 +190,8 @@
   .header { padding-inline: 32px; }
   .hero { width: calc(100% - 64px); padding: 72px 56px; }
   .content { padding-inline: 32px; }
+  .discoveryCard { grid-template-columns: 1fr; }
+  .showcaseViewport, .showcaseGrid, .showcaseMainFrame { min-height: 260px; }
   .guide, .studioCard { padding: 32px; gap: 32px; }
   .studioActions { padding-left: 24px; }
   .studioCard { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -184,16 +221,28 @@
   .galleryHeading p { font-size: 14px; }
   .galleryActions { align-self: flex-end; }
   .discoveryCard { grid-template-columns: 1fr; margin-top: 24px; border-radius: 20px; }
-  .discoveryVisual { min-height: 250px; }
-  .discoveryCrowd { top: 21%; left: 9%; width: 62%; max-width: 260px; }
-  .discoveryPrint { right: 10%; bottom: 19%; width: 30%; max-width: 126px; }
-  .discoveryVisualLabel { top: 22px; left: 24px; right: 24px; }
-  .discoveryVisualNote { bottom: 20px; left: 24px; right: 24px; }
-  .discoveryStory { padding: 26px 22px; }
-  .discoveryStory h2 { font-size: 36px; }
+  .showcaseVisual { padding: 18px; gap: 12px; }
+  .showcaseVisual::before { inset: 8px; border-radius: 14px; }
+  .showcaseViewport { min-height: 224px; }
+  .showcaseGrid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 10px; min-height: 224px; }
+  .showcaseMainFrame { border-radius: 64px 64px 12px 12px; min-height: 224px; }
+  .showcaseSideStack { gap: 10px; }
+  .showcasePrintFrame { min-height: 132px; border-radius: 12px; }
+  .showcasePlaque { padding: 10px 12px; border-radius: 12px; }
+  .showcasePlaque strong { font-size: 20px; }
+  .showcasePlaque span { font-size: 9.5px; }
+  .showcaseTag { left: 8px; bottom: 8px; padding: 3px 7px; font-size: 7.5px; }
+  .showcaseFooter { gap: 8px; }
+  .showcaseCaption { font-size: 10px; }
+  .showcaseControls { gap: 8px; }
+  .showcaseNavBtn { width: 30px; height: 30px; }
+  .discoveryStory { padding: 24px 20px; }
+  .discoveryStory h2 { font-size: 32px; }
   .discoveryStory > p { font-size: 13px; }
-  .discoveryLinks { margin-top: 20px; }
-  .discoveryLinks > a { gap: 10px; padding: 12px; }
+  .showcaseSpecs { margin-top: 14px; gap: 6px; }
+  .showcaseSpecs li { padding: 4px 10px; font-size: 10.5px; }
+  .discoveryLinks { margin-top: 18px; }
+  .discoveryLinks > a { gap: 10px; padding: 12px; min-height: 64px; }
   .discoveryLinks strong { font-size: 13px; }
   .guide { grid-template-columns: 1fr; gap: 28px; padding: 24px; margin-top: 24px; }
   .guide h2 { font-size: 34px; }
@@ -270,7 +319,6 @@
 .footer { border-color: var(--color-border); }
 .footer > span span { color: var(--color-detail); }
 .toast { background: var(--color-surface-elevated); color: var(--color-text); border: 1px solid var(--color-border); box-shadow: var(--shadow-card); }
-.discoveryPrint > span { color: var(--color-text); }
 .gallerySection:focus-visible .galleryHeading { outline-color: var(--color-secondary-hover); }
 @media (hover: hover) and (pointer: fine) {
   .themeToggle:hover { background: var(--color-surface-alt); border-color: var(--color-secondary); }
@@ -290,7 +338,6 @@
   .galleryActions { position: absolute; right: 0; top: 0; }
   .galleryHeading > div:first-child { min-width: 0; padding-right: 44px; }
   .discoveryStory h2, .guide h2, .studioStory h2, .closing p { font-size: clamp(28px, 7.5vw, 34px); }
-  .discoveryVisual { min-height: 210px; }
   .mobileNav { min-height: 64px; border-radius: 22px; }
   .mobileNav > .dockItem { min-height: 52px; border-radius: 16px; }
   .dockIcon { height: 26px; }
