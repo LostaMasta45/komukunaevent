@@ -40,7 +40,6 @@ import StudioPrompt from './studio-prompt';
 import styles from './graduation-gallery.module.css';
 
 const STUDIO_PATH = '/';
-const THEME_STORAGE_KEY = 'raudhatul-quran-color-mode';
 const INACTIVE_BOOTH_POLL_MS = 12000;
 
 function ThemeToggle({ dark, onToggle }: { dark: boolean; onToggle: () => void }) {
@@ -74,7 +73,7 @@ export default function GraduationGallery({
   hasExplicitTab?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
-  const [colorMode, setColorMode] = useState<'light' | 'dark'>('light');
+  const [colorMode, setColorMode] = useState<'light' | 'dark'>('dark');
   const darkMode = colorMode === 'dark';
   const [activeBooth, setActiveBooth] = useState<BoothKind>(initialBooth);
   const [counts, setCounts] = useState<Partial<Record<BoothKind, number>>>(() => ({
@@ -174,30 +173,16 @@ export default function GraduationGallery({
   }, [activeBooth]);
 
   useEffect(() => {
-    try {
-      if (window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark') setColorMode('dark');
-    } catch {
-      /* Keep default light theme when storage is unavailable. */
-    }
-  }, []);
-
-  useEffect(() => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const previous = meta?.content;
-    if (meta) meta.content = darkMode ? '#160408' : '#FAF6EE';
+    if (meta) meta.content = darkMode ? '#150307' : '#FCFBF8';
     return () => {
       if (meta && previous !== undefined) meta.content = previous;
     };
   }, [darkMode]);
 
   function toggleColorMode() {
-    const nextMode = darkMode ? 'light' : 'dark';
-    setColorMode(nextMode);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
-    } catch {
-      /* Ignore storage errors. */
-    }
+    setColorMode((current) => (current === 'dark' ? 'light' : 'dark'));
   }
 
   useEffect(() => {

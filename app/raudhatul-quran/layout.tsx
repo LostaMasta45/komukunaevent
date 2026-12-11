@@ -16,7 +16,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#FAF3E4',
+  themeColor: '#150307',
 };
 
 const display = Cormorant_Garamond({
