@@ -1,0 +1,1149 @@
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  padding: calc(84px + env(safe-area-inset-top)) 28px calc(54px + env(safe-area-inset-bottom));
+  font-family: var(--font-ui);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Light mode — Bright Luxury Porcelain White & Warm Champagne */
+  --w-bg: #FCFBF8;
+  --w-backdrop:
+    radial-gradient(ellipse 76% 58% at 50% 38%, #FFFFFF 0%, #FAF5EB 58%, #EFE6D6 100%);
+  --w-pattern-opacity: 0.18;
+  --w-frame: rgba(110, 16, 35, 0.12);
+  --w-text: #2A0810;
+  --w-title: #540918;
+  --w-eyebrow: #8E691F;
+  --w-muted: #6C444D;
+  --w-topline: rgba(124, 91, 27, 0.85);
+  --w-bottomline: rgba(110, 72, 81, 0.62);
+  --w-ctrl-bg: rgba(255, 255, 255, 0.88);
+  --w-ctrl-border: rgba(110, 16, 35, 0.16);
+  --w-ctrl-color: #540918;
+  --w-ctrl-hover-bg: #FFFFFF;
+  --w-ctrl-hover-border: rgba(182, 143, 64, 0.65);
+  --w-btn-bg: linear-gradient(135deg, #6E1023 0%, #4C0816 100%);
+  --w-btn-hover-bg: linear-gradient(135deg, #7D1328 0%, #580A1A 100%);
+  --w-btn-color: #FFFDF9;
+  --w-btn-border: rgba(201, 162, 77, 0.62);
+  --w-btn-shadow: 0 14px 30px rgba(84, 9, 24, 0.24);
+  --w-btn-sheen: rgba(255, 245, 214, 0.26);
+  --w-progress-track: rgba(99, 12, 29, 0.12);
+  --w-progress-fill: linear-gradient(90deg, #6E1023 0%, #C9A24D 100%);
+  --w-progress-label: #8E691F;
+  --w-progress-num: #540918;
+  --w-scroll-shadow: rgba(54, 14, 22, 0.24);
+  --w-scroll-glow: rgba(201, 162, 77, 0.18);
+  --w-logo-shadow: drop-shadow(0 6px 14px rgba(54, 14, 22, 0.1));
+
+  background: var(--w-bg);
+  color: var(--w-text);
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 640ms var(--ease-out),
+    transform 640ms var(--ease-out),
+    background-color 320ms var(--ease-out),
+    color 320ms var(--ease-out);
+}
+
+.welcome *,
+.welcome *::before,
+.welcome *::after {
+  box-sizing: border-box;
+}
+
+/* Dark mode — Deep Midnight Velvet Maroon & Luminous Champagne Gold */
+.welcome[data-color-mode='dark'] {
+  --w-bg: #180207;
+  --w-backdrop:
+    radial-gradient(ellipse 68% 54% at 50% 42%, rgba(235, 212, 151, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 92% 82% at 50% 34%, #4D0817 0%, #2B040C 56%, #130105 100%);
+  --w-pattern-opacity: 0.14;
+  --w-frame: rgba(235, 212, 151, 0.15);
+  --w-text: #FAF6EE;
+  --w-title: #FAF6EE;
+  --w-eyebrow: rgba(235, 212, 151, 0.9);
+  --w-muted: rgba(250, 246, 238, 0.8);
+  --w-topline: rgba(235, 212, 151, 0.8);
+  --w-bottomline: rgba(235, 212, 151, 0.56);
+  --w-ctrl-bg: rgba(250, 246, 238, 0.08);
+  --w-ctrl-border: rgba(250, 246, 238, 0.22);
+  --w-ctrl-color: #FAF6EE;
+  --w-ctrl-hover-bg: rgba(250, 246, 238, 0.16);
+  --w-ctrl-hover-border: rgba(235, 212, 151, 0.58);
+  --w-btn-bg: linear-gradient(135deg, #FFFDF9 0%, #F5ECDC 100%);
+  --w-btn-hover-bg: linear-gradient(135deg, #FFFFFF 0%, #FAF3E6 100%);
+  --w-btn-color: #460714;
+  --w-btn-border: rgba(235, 212, 151, 0.72);
+  --w-btn-shadow: 0 14px 32px rgba(10, 1, 4, 0.46);
+  --w-btn-sheen: rgba(201, 162, 77, 0.28);
+  --w-progress-track: rgba(235, 212, 151, 0.2);
+  --w-progress-fill: linear-gradient(90deg, #C9A24D 0%, #FAF0D1 100%);
+  --w-progress-label: rgba(235, 212, 151, 0.86);
+  --w-progress-num: #FAF6EE;
+  --w-scroll-shadow: rgba(8, 1, 3, 0.54);
+  --w-scroll-glow: rgba(235, 212, 151, 0.14);
+  --w-logo-shadow: drop-shadow(0 8px 20px rgba(10, 1, 4, 0.42));
+}
+
+/* Single minimal editorial hairline frame */
+.welcome::after {
+  content: '';
+  position: fixed;
+  inset: 16px;
+  z-index: -1;
+  border: 1px solid var(--w-frame);
+  border-radius: 14px;
+  pointer-events: none;
+  transition: border-color 320ms var(--ease-out);
+}
+
+/* Clean silk canvas backdrop with whisper-soft edge-masked geometric lattice */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--w-backdrop);
+  transition: background 320ms var(--ease-out);
+}
+
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/raudhatul-quran/patterns/subtle-lattice.svg');
+  background-size: 96px 96px;
+  background-position: center;
+  opacity: var(--w-pattern-opacity);
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 62% at 50% 48%,
+    transparent 24%,
+    rgba(0, 0, 0, 0.36) 66%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 62% at 50% 48%,
+    transparent 24%,
+    rgba(0, 0, 0, 0.36) 66%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-out);
+}
+
+/* Generous inner spacing inside the hairline border so top controls never crowd the frame */
+.welcomeHeader {
+  position: absolute;
+  z-index: 10;
+  top: calc(30px + env(safe-area-inset-top));
+  left: max(32px, env(safe-area-inset-left));
+  right: max(32px, env(safe-area-inset-right));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+
+.themeControl {
+  display: flex;
+  justify-self: start;
+}
+
+.themeControl > button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--w-ctrl-border);
+  background: var(--w-ctrl-bg);
+  color: var(--w-ctrl-color);
+  cursor: pointer;
+  transition:
+    background 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.themeControl > button:active {
+  transform: scale(0.94);
+}
+
+.topline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--w-topline);
+  white-space: nowrap;
+  transition: color 320ms var(--ease-out);
+}
+
+.skip {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--w-ctrl-border);
+  border-radius: 999px;
+  background: var(--w-ctrl-bg);
+  color: var(--w-ctrl-color);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.skip:active {
+  transform: scale(0.97);
+}
+
+.skip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.composition {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 640px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heading {
+  width: 100%;
+  animation: fadeIn 560ms var(--ease-out) both;
+}
+
+/* Crisp, commanding logo lockup — legible text without bloated padding */
+.logoMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.logoImg {
+  display: block;
+  height: clamp(68px, 10svh, 90px);
+  width: auto;
+  max-width: min(76vw, 248px);
+  object-fit: contain;
+  filter: var(--w-logo-shadow);
+  transition: filter 320ms var(--ease-out);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: clamp(10.5px, 2.6vw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--w-eyebrow);
+  transition: color 320ms var(--ease-out);
+}
+
+/* Bold, full-presence display heading with balanced side breathing room */
+.heading h1 {
+  margin: 8px auto 8px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 9.6vw, 68px);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  color: var(--w-title);
+  text-wrap: balance;
+  transition: color 320ms var(--ease-out);
+}
+
+.eventMeta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-size: clamp(13.5px, 3.4vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--w-muted);
+  transition: color 320ms var(--ease-out);
+}
+
+.eventMeta > span:nth-child(2) {
+  color: #C9A24D;
+}
+
+/* =========================================================
+   Luxury Percentage-Locked Gulungan Syahadah
+   ========================================================= */
+.scrollScene {
+  position: relative;
+  width: min(100%, 520px);
+  margin: clamp(22px, 3.8vh, 36px) auto clamp(22px, 3.4vh, 32px);
+  padding-inline: 18px;
+}
+
+/* Subtle ambient halo behind centerpiece scroll */
+.scrollScene::before {
+  content: '';
+  position: absolute;
+  inset: -12px 14%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--w-scroll-glow) 0%, transparent 72%);
+  pointer-events: none;
+  animation: glowBreath 4.8s ease-in-out infinite;
+}
+
+.scrollFloat {
+  animation: scrollLift 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.scrollDrift {
+  animation: scrollDrift 6.4s -1.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.scrollStage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(208px, 28svh, 250px);
+  display: grid;
+  place-items: stretch;
+}
+
+/* Unfurled Syahadah Parchment — tucks cleanly behind the two outer gold rods */
+.syahadahCard {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100%;
+  margin-block: 12px;
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 45%, rgba(255, 254, 250, 0.98) 0%, rgba(248, 240, 224, 0.92) 68%, rgba(236, 222, 194, 0.98) 100%);
+  color: #2A0810;
+  border-block: 1.5px solid rgba(201, 162, 77, 0.85);
+  box-shadow:
+    0 20px 48px var(--w-scroll-shadow),
+    0 2px 10px rgba(201, 162, 77, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(145, 108, 38, 0.28);
+  opacity: 0;
+  clip-path: inset(0 26% 0 26%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: clip-path, opacity, transform;
+}
+
+/* Soft cylindrical curvature shadow near left/right rods for 3D parchment depth */
+.parchmentEdgeShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(72, 42, 10, 0.2) 0%,
+    rgba(120, 82, 26, 0.07) 5.5%,
+    transparent 13%,
+    transparent 87%,
+    rgba(120, 82, 26, 0.07) 94.5%,
+    rgba(72, 42, 10, 0.2) 100%
+  );
+}
+
+/* One-shot champagne sheen sweep as parchment unrolls */
+.syahadahSheen {
+  position: absolute;
+  inset: -12% 0;
+  width: 44%;
+  margin: auto;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 251, 238, 0.72) 50%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+}
+
+/* Subtle embossed monogram watermark centered behind text */
+.syahadahWatermark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(92px, 18vw, 130px);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(164, 124, 44, 0.075);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Double-hairline luxury diploma border with generous clearance from outer gold rollers */
+.syahadahFrame {
+  position: absolute;
+  inset: 10px 22px;
+  border: 1px solid rgba(182, 143, 64, 0.42);
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.syahadahFrame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(182, 143, 64, 0.22);
+  pointer-events: none;
+}
+
+.frameCorner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: #B68B33;
+  border-style: solid;
+  border-width: 0;
+}
+
+.cornerTL { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.cornerTR { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.cornerBL { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+.cornerBR { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* Generous horizontal padding guarantees typography never approaches the rollers */
+.syahadahInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: clamp(22px, 3.8vw, 30px) clamp(34px, 7.2vw, 48px);
+  opacity: 0;
+}
+
+.syahadahEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #8E6A22;
+}
+
+.eyebrowDot {
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  background: #C9A24D;
+  flex-shrink: 0;
+}
+
+.syahadahTitle {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 5.8vw, 38px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #520818;
+  text-wrap: balance;
+}
+
+.syahadahDivider {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 2px;
+}
+
+.dividerLine {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A24D, transparent);
+}
+
+.dividerDiamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid #B68B33;
+  background: #FAF3E2;
+}
+
+.syahadahSub {
+  margin: 0;
+  font-size: clamp(12px, 2.9vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.35;
+  color: #3A0813;
+}
+
+.syahadahMeta {
+  font-size: clamp(10.5px, 2.5vw, 12px);
+  font-weight: 500;
+  color: #7A4E57;
+  letter-spacing: 0.05em;
+}
+
+/* Closed rolled scroll (exact 26%..74% span matching roller tracks) */
+.closedRoll {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 26%;
+  right: 26%;
+  z-index: 3;
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    #D6C19B 0%,
+    #FFFDF8 24%,
+    #F7EFE0 52%,
+    #E6D5B4 82%,
+    #C4AC7F 100%
+  );
+  border-block: 1.5px solid rgba(201, 162, 77, 0.85);
+  box-shadow:
+    0 20px 44px var(--w-scroll-shadow),
+    inset 0 10px 16px rgba(255, 255, 255, 0.58),
+    inset 0 -10px 16px rgba(74, 46, 12, 0.16);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rollTrimTop,
+.rollTrimBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(150, 114, 40, 0.45), #F3DFA8, rgba(150, 114, 40, 0.45));
+}
+
+.rollTrimTop { top: 10px; }
+.rollTrimBottom { bottom: 10px; }
+
+.rollSheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 253, 248, 0.72) 48%,
+    transparent 72%
+  );
+  animation: paperLight 4.2s -1.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Satin Maroon Ribbon with Fine Gold Trim */
+.ribbonBand {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 50%;
+  width: 34px;
+  transform: translateX(-50%);
+  z-index: 4;
+  background: linear-gradient(90deg, #3D0611 0%, #7C1327 48%, #3D0611 100%);
+  border-inline: 1.5px solid rgba(235, 212, 151, 0.88);
+  border-radius: 2px;
+  box-shadow: 0 10px 20px rgba(16, 2, 5, 0.36);
+  pointer-events: none;
+}
+
+.ribbonTailLeft,
+.ribbonTailRight {
+  position: absolute;
+  bottom: -14px;
+  width: 15px;
+  height: 20px;
+  background: linear-gradient(180deg, #6E1023 0%, #3A0510 100%);
+  border-inline: 1px solid rgba(235, 212, 151, 0.6);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+}
+
+.ribbonTailLeft { left: -3px; transform: rotate(10deg); }
+.ribbonTailRight { right: -3px; transform: rotate(-10deg); }
+
+/* Percentage-Locked Roller Tracks (26% width -> ±100% lands dead-center on 0% / 100%) */
+.rollerTrackLeft,
+.rollerTrackRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26%;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.rollerTrackLeft { left: 0; }
+.rollerTrackRight { right: 0; }
+
+/* Sculpted 3D Turned-Brass Gold Rollers */
+.roller {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 20px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #4E370D 0%,
+    #A67E2B 22%,
+    #EBD497 44%,
+    #FFF4D2 54%,
+    #C49A3E 74%,
+    #5A4010 92%,
+    #3D2A08 100%
+  );
+  border: 1px solid rgba(255, 244, 210, 0.55);
+  box-shadow:
+    0 14px 28px var(--w-scroll-shadow),
+    inset 0 2px 3px rgba(255, 250, 232, 0.45);
+}
+
+.rollerTrackLeft .roller { right: -10px; }
+.rollerTrackRight .roller { left: -10px; }
+
+.roller::before,
+.roller::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5A3E0F, #D8B45B 35%, #FFF4D2 55%, #A37B28 82%, #4A330B);
+  border: 1px solid rgba(255, 246, 218, 0.55);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.roller::before { top: 4px; }
+.roller::after { bottom: 4px; }
+
+.rollerFinial {
+  position: absolute;
+  left: 50%;
+  width: 14px;
+  height: 11px;
+  transform: translateX(-50%);
+  border-radius: 50% / 44%;
+  background: radial-gradient(circle at 38% 32%, #FFF6D8 0%, #D9B45A 48%, #735317 100%);
+  border: 1px solid rgba(255, 246, 218, 0.6);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.34);
+}
+
+.finialTop { top: -8px; }
+.finialBottom { bottom: -8px; }
+
+/* Minimalist Embossed Gold Medallion Seal with smooth breathing pulse */
+.seal {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #FAF0D1;
+  background: radial-gradient(circle at 32% 28%, #FAF0D1 0%, #D4AC54 48%, #8F681F 100%);
+  color: #3B0510;
+  box-shadow:
+    0 12px 28px rgba(14, 2, 5, 0.4),
+    inset 0 0 0 4px rgba(61, 6, 17, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  animation: sealBreath 3.2s ease-in-out infinite;
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  will-change: transform;
+}
+
+.seal > span {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.seal::before,
+.seal::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1.5px solid rgba(201, 162, 77, 0.62);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: sealRipple 3.2s var(--ease-silk) infinite;
+}
+
+.seal::after {
+  animation-delay: -1.6s;
+}
+
+.scrollShadow {
+  display: block;
+  width: 66%;
+  height: 14px;
+  margin: 14px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--w-scroll-shadow), transparent 72%);
+  animation: shadowFloat 4.8s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   Settled Opened State — Locks geometry across reveal
+   ========================================================= */
+.welcome[data-scroll-settled='true'] .seal,
+.welcome[data-scroll-settled='true'] .ribbonBand,
+.welcome[data-scroll-settled='true'] .closedRoll {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome[data-scroll-settled='true'] .rollerTrackLeft {
+  transform: translateX(-100%);
+}
+
+.welcome[data-scroll-settled='true'] .rollerTrackRight {
+  transform: translateX(100%);
+}
+
+.welcome[data-scroll-settled='true'] .syahadahCard {
+  opacity: 1;
+  clip-path: inset(0 0% 0 0%);
+  transform: scale(1);
+}
+
+.welcome[data-scroll-settled='true'] .syahadahFrame,
+.welcome[data-scroll-settled='true'] .syahadahInner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.welcome[data-scroll-settled='true'] .heading {
+  opacity: 0.68;
+}
+
+.invitation {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 560ms 90ms var(--ease-out) both;
+}
+
+/* Smooth animated CTA button with diagonal satin sheen & gentle arrow glide */
+.openButton {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: min(100%, 312px);
+  min-height: 54px;
+  padding: 14px 28px;
+  border: 1px solid var(--w-btn-border);
+  border-radius: 999px;
+  background: var(--w-btn-bg);
+  color: var(--w-btn-color);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  box-shadow: var(--w-btn-shadow);
+  cursor: pointer;
+  animation: buttonBreath 4s ease-in-out infinite;
+  transition:
+    transform 200ms var(--ease-out),
+    background 280ms var(--ease-out),
+    color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.openButton::after {
+  content: '';
+  position: absolute;
+  inset: -20% 0;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--w-btn-sheen), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: buttonSheen 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.openButtonText {
+  position: relative;
+  z-index: 1;
+}
+
+.openButtonArrow {
+  position: relative;
+  z-index: 1;
+  animation: arrowGlide 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.openButton[aria-disabled='true'] {
+  animation: none;
+}
+
+.openButton[aria-disabled='true']::after {
+  animation: none;
+  opacity: 0;
+}
+
+.openButton:not([aria-disabled='true']):active {
+  transform: scale(0.97);
+}
+
+.welcome :is(button):focus-visible {
+  outline: 2px solid #C9A24D;
+  outline-offset: 4px;
+}
+
+/* Collapses cleanly when idle so hint sits neatly beneath the button without dead gap */
+.progressSlot {
+  width: min(100%, 290px);
+  max-height: 0;
+  margin: 0 auto;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    max-height 260ms var(--ease-out),
+    margin-top 260ms var(--ease-out),
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.progressSlot[data-visible='true'] {
+  max-height: 52px;
+  margin-top: 14px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.progressHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--w-progress-label);
+}
+
+.percentage {
+  min-width: 44px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--w-progress-num);
+  line-height: 1;
+}
+
+.progressTrack {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  background: var(--w-progress-track);
+  border-radius: 999px;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  transform: scaleX(0.01);
+  transform-origin: left;
+  background: var(--w-progress-fill);
+  will-change: transform;
+}
+
+.hint {
+  display: block;
+  max-width: 340px;
+  min-height: 20px;
+  margin-top: 14px;
+  font-size: clamp(12.5px, 3.2vw, 13.5px);
+  line-height: 1.5;
+  color: var(--w-muted);
+  transition: color 320ms var(--ease-out);
+}
+
+.bottomline {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--w-bottomline);
+  transition: color 320ms var(--ease-out);
+}
+
+.welcome[data-phase='charged'] .seal {
+  animation: none;
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow:
+    0 0 0 10px rgba(201, 162, 77, 0.28),
+    0 12px 28px rgba(14, 2, 5, 0.45);
+}
+
+.welcome:is([data-phase='opening'], [data-phase='reveal']) .seal {
+  animation: none;
+  pointer-events: none;
+}
+
+.welcome:is([data-phase='opening'], [data-phase='reveal']) .heading {
+  animation: none;
+}
+
+.welcome[data-phase='reveal'] {
+  opacity: 0;
+  transform: scale(1.015);
+}
+
+.welcome [aria-disabled='true'] {
+  cursor: default;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollLift {
+  0%, 100% { transform: translateY(6px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes scrollDrift {
+  0%, 100% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes glowBreath {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes paperLight {
+  0% { transform: translateX(-120%); opacity: 0; }
+  45% { opacity: 0.68; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes sealBreath {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.045); }
+}
+
+@keyframes sealRipple {
+  0% { transform: scale(0.96); opacity: 0; }
+  25% { opacity: 0.5; }
+  100% { transform: scale(1.56); opacity: 0; }
+}
+
+@keyframes shadowFloat {
+  0%, 100% { opacity: 0.88; transform: scaleX(1.04); }
+  50% { opacity: 0.46; transform: scaleX(0.86); }
+}
+
+@keyframes buttonBreath {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes buttonSheen {
+  0%, 35% { transform: translateX(-160%) skewX(-20deg); }
+  72%, 100% { transform: translateX(340%) skewX(-20deg); }
+}
+
+@keyframes arrowGlide {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .openButton:not([aria-disabled='true']):hover {
+    animation-play-state: paused;
+    transform: translateY(-2px);
+    background: var(--w-btn-hover-bg);
+  }
+  .seal:not([aria-disabled='true']):hover {
+    animation-play-state: paused;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+  .themeControl > button:hover,
+  .skip:not(:disabled):hover {
+    background: var(--w-ctrl-hover-bg);
+    border-color: var(--w-ctrl-hover-border);
+  }
+}
+
+@media (max-width: 767px) {
+  .welcome {
+    padding: calc(84px + env(safe-area-inset-top)) 26px calc(56px + env(safe-area-inset-bottom));
+  }
+  .welcome::after {
+    inset: 12px;
+    border-radius: 14px;
+  }
+  .welcomeHeader {
+    top: calc(24px + env(safe-area-inset-top));
+    left: max(24px, env(safe-area-inset-left));
+    right: max(24px, env(safe-area-inset-right));
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .themeControl > button {
+    width: 40px;
+    height: 40px;
+  }
+  .skip {
+    height: 40px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+  .topline { display: none; }
+  .logoMark { margin-bottom: 12px; }
+  .logoImg {
+    height: clamp(66px, 16.5vw, 82px);
+    max-width: min(74vw, 224px);
+  }
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+  }
+  .heading h1 {
+    font-size: clamp(38px, 10.4vw, 52px);
+    margin-block: 7px 7px;
+  }
+  .eventMeta {
+    font-size: 13.5px;
+  }
+  .scrollScene {
+    width: min(100%, 420px);
+    margin: clamp(20px, 3.6vh, 30px) auto clamp(20px, 3.4vh, 28px);
+    padding-inline: 14px;
+  }
+  .scrollStage {
+    min-height: clamp(204px, 28svh, 240px);
+  }
+  .syahadahFrame { inset: 8px 18px; }
+  .syahadahInner { padding: 18px 26px; gap: 6px; }
+  .roller { width: 17px; }
+  .rollerTrackLeft .roller { right: -8.5px; }
+  .rollerTrackRight .roller { left: -8.5px; }
+  .rollerFinial { width: 12px; height: 10px; }
+  .finialTop { top: -6px; }
+  .finialBottom { bottom: -6px; }
+  .seal { width: 58px; height: 58px; }
+  .seal > span { font-size: 19px; }
+  .openButton {
+    width: min(100%, 312px);
+    min-height: 52px;
+    font-size: 14px;
+  }
+  .bottomline {
+    left: 24px;
+    right: 24px;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+}
+
+@media (max-height: 700px) {
+  .welcome {
+    padding-top: calc(74px + env(safe-area-inset-top));
+    padding-bottom: calc(34px + env(safe-area-inset-bottom));
+  }
+  .logoMark { margin-bottom: 8px; }
+  .logoImg { height: 58px; }
+  .heading h1 { font-size: clamp(32px, 5.8svh, 46px); margin-block: 5px; }
+  .scrollScene { margin-block: 14px 14px; }
+  .scrollStage { min-height: 176px; }
+  .syahadahInner { padding: 15px 28px; gap: 4px; }
+  .hint { margin-top: 10px; }
+  .bottomline { display: none; }
+}
+
+/* Gentle, calmer motion when OS reduces animation — stays smooth and alive without jarring jumps */
+@media (prefers-reduced-motion: reduce) {
+  .scrollDrift {
+    animation: none;
+  }
+  .scrollFloat {
+    animation-duration: 6.4s;
+  }
+  .openButton {
+    animation-duration: 5.4s;
+  }
+}
