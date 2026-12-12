@@ -1,9 +1,8 @@
 export type BoothKind = 'photobooth' | 'videobooth';
 
-// Ganti tautan di bawah ini dengan link Fotoshare resmi saat hari-H jika masih memakai link uji coba.
 export const ALBUM_URLS: Record<BoothKind, string> = {
-  photobooth: 'https://fotoshare.co/e/gkIxT6P9khFR9HhdzP_Np',
-  videobooth: 'https://fotoshare.co/e/e71OJKIsvX-KzMwR4a_-R',
+  photobooth: 'https://fotoshare.co/e/GbNhlAt-26JAa2tvO8ERW',
+  videobooth: 'https://fotoshare.co/e/oDctky3dWF5MT2FB6_hzx',
 };
 
 export function getAlbumEmbedUrl(kind: BoothKind): string {
