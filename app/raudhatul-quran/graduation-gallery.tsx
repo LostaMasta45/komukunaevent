@@ -203,7 +203,7 @@ export default function GraduationGallery({
     try {
       const url = new URL(window.location.href);
       url.searchParams.set('tab', nextBooth);
-      window.history.replaceState(null, '', url.toString());
+      window.history.replaceState(window.history.state, '', url.toString());
     } catch {
       /* Ignore history restrictions. */
     }

@@ -31,6 +31,7 @@ import styles from './native-album.module.css';
 
 const ACTIVE_POLL_MS = 3500;
 const NEW_CARD_HIGHLIGHT_MS = 18000;
+let previewHistoryTokenCounter = 0;
 
 function triggerBlobDownload(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -101,6 +102,8 @@ function ConnectedAlbum({
   const touchRef = useRef<{ x: number; y: number } | null>(null);
   const downloadController = useRef<AbortController | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
+  const historyTokenRef = useRef<number | null>(null);
+  const closeFallbackTimerRef = useRef<number | null>(null);
   const selectedRef = useRef<number | null>(selected);
   selectedRef.current = selected;
   const albumRef = useRef<AlbumData | null>(album);
@@ -270,7 +273,86 @@ function ConnectedAlbum({
     });
   }, [selected, mediaIndex]);
 
+  const closePreview = useCallback(() => {
+    if (closeFallbackTimerRef.current !== null) {
+      window.clearTimeout(closeFallbackTimerRef.current);
+      closeFallbackTimerRef.current = null;
+    }
+    const token = historyTokenRef.current;
+    if (
+      token !== null &&
+      window.history.state &&
+      typeof window.history.state === 'object' &&
+      (window.history.state as Record<string, unknown>).__rqPreviewModal === token
+    ) {
+      window.history.back();
+      closeFallbackTimerRef.current = window.setTimeout(() => {
+        closeFallbackTimerRef.current = null;
+        historyTokenRef.current = null;
+        setSelected(null);
+      }, 180);
+      return;
+    }
+    historyTokenRef.current = null;
+    setSelected(null);
+  }, []);
+
   const previewOpen = selected !== null;
+
+  // Push a same-URL history entry when opening the preview modal so phone swipe-back
+  // or browser Back closes the preview and returns to the album like tapping X.
+  useEffect(() => {
+    if (!previewOpen) return;
+    const token = ++previewHistoryTokenCounter;
+    historyTokenRef.current = token;
+
+    try {
+      const currentState =
+        window.history.state && typeof window.history.state === 'object'
+          ? (window.history.state as Record<string, unknown>)
+          : {};
+      window.history.pushState(
+        { ...currentState, __rqPreviewModal: token },
+        '',
+        window.location.href,
+      );
+    } catch {
+      historyTokenRef.current = null;
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      const activeToken =
+        event.state && typeof event.state === 'object'
+          ? (event.state as Record<string, unknown>).__rqPreviewModal
+          : undefined;
+      if (activeToken !== token) {
+        if (closeFallbackTimerRef.current !== null) {
+          window.clearTimeout(closeFallbackTimerRef.current);
+          closeFallbackTimerRef.current = null;
+        }
+        historyTokenRef.current = null;
+        setSelected(null);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (closeFallbackTimerRef.current !== null) {
+        window.clearTimeout(closeFallbackTimerRef.current);
+        closeFallbackTimerRef.current = null;
+      }
+      if (
+        historyTokenRef.current === token &&
+        window.history.state &&
+        typeof window.history.state === 'object' &&
+        (window.history.state as Record<string, unknown>).__rqPreviewModal === token
+      ) {
+        historyTokenRef.current = null;
+        window.history.back();
+      }
+    };
+  }, [previewOpen]);
   useEffect(() => {
     onInteractionChange?.({ previewOpen, downloading: downloading !== null });
   }, [previewOpen, downloading, onInteractionChange]);
@@ -281,7 +363,7 @@ function ConnectedAlbum({
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
     const keydown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelected(null);
+      if (event.key === 'Escape') closePreview();
       if (!(event.target instanceof HTMLVideoElement)) {
         if (event.key === 'ArrowRight') {
           event.preventDefault();
@@ -314,7 +396,7 @@ function ConnectedAlbum({
       triggerRef.current?.focus({ preventScroll: true });
       triggerRef.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     };
-  }, [previewOpen]);
+  }, [previewOpen, closePreview]);
 
   async function downloadMedia(all = false) {
     if (!photo || !media || downloading) return;
@@ -648,7 +730,7 @@ function ConnectedAlbum({
         <div
           className={styles.backdrop}
           onClick={(event) => {
-            if (event.target === event.currentTarget) setSelected(null);
+            if (event.target === event.currentTarget) closePreview();
           }}
         >
           <div
@@ -690,7 +772,7 @@ function ConnectedAlbum({
               <button
                 type="button"
                 ref={closeRef}
-                onClick={() => setSelected(null)}
+                onClick={closePreview}
                 aria-label="Tutup pratinjau, kembali ke galeri"
               >
                 <X size={22} />
