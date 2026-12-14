@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
   // Security
   poweredByHeader: false,
 
+  // Prevent large CDN-served static media folders from being traced into serverless functions
+  outputFileTracingExcludes: {
+    '*': [
+      './public/komukuna-event/**',
+      './public/portofolio/**',
+      './docs/**',
+    ],
+  },
+
   async redirects() {
     return [
       { source: '/komukunaevent', destination: '/', permanent: true },
