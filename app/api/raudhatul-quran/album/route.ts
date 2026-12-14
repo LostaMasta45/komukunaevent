@@ -22,12 +22,17 @@ export async function GET(request: Request) {
 
   try {
     const snapshot = await getAlbumSnapshot(booth, { forceFresh });
+    const cacheHeader = forceFresh
+      ? 'no-store, no-cache, must-revalidate, max-age=0'
+      : 'public, max-age=5, s-maxage=15, stale-while-revalidate=45';
+    const cdnCacheHeader = forceFresh
+      ? 'no-store'
+      : 'public, max-age=15, stale-while-revalidate=45';
     const baseHeaders = {
       ETag: snapshot.etag,
-      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-      Pragma: 'no-cache',
-      Expires: '0',
-      'Surrogate-Control': 'no-store',
+      'Cache-Control': cacheHeader,
+      'CDN-Cache-Control': cdnCacheHeader,
+      'Cloudflare-CDN-Cache-Control': cdnCacheHeader,
       'X-Album-Updated-At': String(snapshot.fetchedAt),
     };
 

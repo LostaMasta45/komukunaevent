@@ -9,10 +9,9 @@ export async function GET() {
     const data = await getAlbum();
     return Response.json(data, {
       headers: {
-        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-        'Pragma': 'no-cache',
-        'Expires': '0',
-        'Surrogate-Control': 'no-store',
+        'Cache-Control': 'public, max-age=10, s-maxage=30, stale-while-revalidate=60',
+        'CDN-Cache-Control': 'public, max-age=30, stale-while-revalidate=60',
+        'Cloudflare-CDN-Cache-Control': 'public, max-age=30, stale-while-revalidate=60',
       },
     });
   } catch {

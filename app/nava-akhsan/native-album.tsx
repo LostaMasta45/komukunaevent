@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { ChevronLeft, ChevronRight, Download, Images, LoaderCircle, Play, RefreshCw, X } from 'lucide-react';
 import type { AlbumData, SessionMedia } from './album-config';
 import { ALBUM_EMBED_URL } from './album-config';
+import { fetchMediaBlobDirect } from '@/lib/direct-download';
 import styles from './native-album.module.css';
 import MediaPreview from './media-preview';
 
@@ -69,12 +70,7 @@ export default function NativeAlbum({ onDownloadReady, onInteractionChange, onPr
     }
     const controller = new AbortController();
     try {
-      const response = await fetch(`/api/nava-akhsan/album?_t=${Date.now()}`, {
-        cache: 'no-store',
-        headers: {
-          'Cache-Control': 'no-cache, no-store, must-revalidate',
-          'Pragma': 'no-cache',
-        },
+      const response = await fetch('/api/nava-akhsan/album', {
         signal: controller.signal,
       });
       if (!response.ok) throw new Error();
@@ -109,12 +105,12 @@ export default function NativeAlbum({ onDownloadReady, onInteractionChange, onPr
   }, [attempt, fetchAlbumData]);
 
   useEffect(() => {
-    // Poll every 3 seconds while tab is active for ultra-fast sync
+    // Poll every 20 seconds while tab is active (backed by 30s Cloudflare edge cache)
     const pollInterval = window.setInterval(() => {
       if (document.visibilityState === 'visible' && !downloadingRef.current) {
         fetchAlbumData(true);
       }
-    }, 3000);
+    }, 20000);
 
     // Instant sync when switching back to tab or focusing window
     const handleSync = () => {
@@ -198,22 +194,14 @@ export default function NativeAlbum({ onDownloadReady, onInteractionChange, onPr
     downloadController.current = controller;
 
     const fetchItemBlob = async (item: SessionMedia, index: number) => {
-      const response = await fetch(`/api/nava-akhsan/download?id=${encodeURIComponent(photo.id)}&item=${encodeURIComponent(item.id)}`, {
+      const fallbackExt = item.type === 'video' ? 'mp4' : item.type === 'gif' ? 'gif' : 'jpg';
+      return fetchMediaBlobDirect({
+        originalUrl: item.original,
+        fallbackApiUrl: `/api/nava-akhsan/download?id=${encodeURIComponent(photo.id)}&item=${encodeURIComponent(item.id)}`,
+        fallbackBase: `Komukuna-${photo.id}-${index + 1}`,
+        fallbackExt,
         signal: controller.signal,
       });
-      if (!response.ok) {
-        const failure = await response.json().catch(() => null);
-        throw new Error(failure?.error ?? `Gagal mengunduh berkas ${index + 1}.`);
-      }
-      const blob = await response.blob();
-      const fallbackExt = item.type === 'video' ? 'mp4' : item.type === 'gif' ? 'gif' : 'jpg';
-      let filename = response.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1];
-      if (!filename) {
-        filename = `Komukuna-${photo.id}-${index + 1}.${fallbackExt}`;
-      } else if (!filename.includes('.')) {
-        filename = `${filename}.${fallbackExt}`;
-      }
-      return { blob, filename };
     };
 
     try {

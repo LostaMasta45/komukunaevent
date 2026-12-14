@@ -87,17 +87,17 @@ export function syncBoothAlbum(
 
   const task = (async (): Promise<SyncBoothResult> => {
     const previous = cache.get(booth) ?? null;
-    const headers: Record<string, string> = {
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-      Pragma: 'no-cache',
-    };
-    if (!forceFresh && previous?.etag) {
+    const headers: Record<string, string> = {};
+    if (forceFresh) {
+      headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+      headers.Pragma = 'no-cache';
+    } else if (previous?.etag) {
       headers['If-None-Match'] = previous.etag;
     }
 
     const url = `/api/raudhatul-quran/album?type=${booth}${forceFresh ? '&fresh=1' : ''}`;
     const response = await fetch(url, {
-      cache: 'no-store',
+      cache: forceFresh ? 'no-store' : 'default',
       headers,
     });
 

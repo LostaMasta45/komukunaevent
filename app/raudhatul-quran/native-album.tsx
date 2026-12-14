@@ -26,10 +26,11 @@ import {
   syncBoothAlbum,
 } from './album-client-store';
 import { GRADUATION_EVENT } from './event-config';
+import { fetchMediaBlobDirect } from '@/lib/direct-download';
 import MediaPreview from './media-preview';
 import styles from './native-album.module.css';
 
-const ACTIVE_POLL_MS = 3500;
+const ACTIVE_POLL_MS = 15000;
 const NEW_CARD_HIGHLIGHT_MS = 18000;
 let previewHistoryTokenCounter = 0;
 
@@ -43,16 +44,6 @@ function triggerBlobDownload(blob: Blob, filename: string) {
   anchor.click();
   anchor.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-}
-
-function triggerStreamDownload(url: string) {
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = '';
-  anchor.style.display = 'none';
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
 }
 
 function formatFileSize(bytes?: number): string {
@@ -401,15 +392,6 @@ function ConnectedAlbum({
   async function downloadMedia(all = false) {
     if (!photo || !media || downloading) return;
 
-    // For large video files, stream directly through the browser download manager to avoid RAM spikes on mobile.
-    if (!all && media.type === 'video') {
-      setDownloadError('');
-      const streamUrl = `/api/raudhatul-quran/download?type=${booth}&id=${encodeURIComponent(photo.id)}&item=${encodeURIComponent(media.id)}`;
-      triggerStreamDownload(streamUrl);
-      onDownloadReady?.();
-      return;
-    }
-
     setDownloading(all ? 'session' : 'file');
     setDownloadProgress(null);
     setDownloadError('');
@@ -417,23 +399,14 @@ function ConnectedAlbum({
     downloadController.current = controller;
 
     const fetchItemBlob = async (item: SessionMedia, index: number) => {
-      const response = await fetch(
-        `/api/raudhatul-quran/download?type=${booth}&id=${encodeURIComponent(photo.id)}&item=${encodeURIComponent(item.id)}`,
-        { signal: controller.signal },
-      );
-      if (!response.ok) {
-        const failure = await response.json().catch(() => null);
-        throw new Error(failure?.error ?? `Gagal mengunduh berkas ${index + 1}.`);
-      }
-      const blob = await response.blob();
       const fallbackExt = item.type === 'video' ? 'mp4' : item.type === 'gif' ? 'gif' : 'jpg';
-      let filename = response.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1];
-      if (!filename) {
-        filename = `Komukuna-RaudhatulQuran-${photo.id}-${index + 1}.${fallbackExt}`;
-      } else if (!filename.includes('.')) {
-        filename = `${filename}.${fallbackExt}`;
-      }
-      return { blob, filename };
+      return fetchMediaBlobDirect({
+        originalUrl: item.original,
+        fallbackApiUrl: `/api/raudhatul-quran/download?type=${booth}&id=${encodeURIComponent(photo.id)}&item=${encodeURIComponent(item.id)}`,
+        fallbackBase: `Komukuna-RaudhatulQuran-${photo.id}-${index + 1}`,
+        fallbackExt,
+        signal: controller.signal,
+      });
     };
 
     try {
