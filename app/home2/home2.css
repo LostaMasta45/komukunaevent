@@ -1,0 +1,65 @@
+.home2-root {
+  --h2-bg: #F6F2EA;
+  --h2-band: #EFE9DC;
+  --h2-paper: #FDFBF7;
+  --h2-ink: #1C1917;
+  --h2-espresso: #1B1715;
+  --h2-muted: #635C54;
+  --h2-berry: #8E244D;
+  --h2-gold: #B9976B;
+  --h2-line: #E2D9C8;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: var(--font-h2-sans), system-ui, sans-serif;
+}
+
+.home2-serif {
+  font-family: var(--font-h2-serif), Georgia, serif;
+}
+
+.home2-root section[id] {
+  scroll-margin-top: 96px;
+}
+
+.home2-root :is(button, a, input, [tabindex]):focus-visible {
+  outline: 2px solid #8E244D;
+  outline-offset: 3px;
+}
+
+.home2-section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+.home2-polaroid-shadow {
+  box-shadow: 0 22px 44px -18px rgba(28, 25, 23, 0.24), 0 4px 12px rgba(28, 25, 23, 0.08);
+}
+
+/* Pure CSS off-main-thread infinite marquee */
+@keyframes home2-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.home2-root .home-marquee-track {
+  animation: home2-marquee-scroll 40s linear infinite;
+}
+
+.home2-root .home-marquee-reverse {
+  animation-direction: reverse;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home2-root .home-marquee-wrap:hover .home-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home2-root .home-marquee-track {
+    animation: none !important;
+  }
+}
