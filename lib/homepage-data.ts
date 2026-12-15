@@ -1,4 +1,6 @@
 import { siteUrl } from '@/lib/event-site';
+import { portfolioItems, videoItems } from '@/components/komukuna-event/portfolio-data';
+import type { PhotoboothItemProps } from '@/components/komukuna-event/BentoGridSpotlight';
 
 export const WHATSAPP_NUMBER = '6283122866975';
 export const PHONE_DISPLAY = '0831-2286-6975';
@@ -331,6 +333,64 @@ export const FAQ_ITEMS = [
 export function formatRupiah(amount: number): string {
   return `Rp ${amount.toLocaleString('id-ID')}`;
 }
+
+// Visually curated portfolio ordering & accurate titles matching real printed frames
+const CURATED_ORDER: { id: number; titleOverride?: string; subtitleOverride?: string; badgeOverride?: string }[] = [
+  { id: 12, titleOverride: 'Pambudi & Atikah Wedding', subtitleOverride: 'Wedding Photobooth 4R · Custom Maroon Frame', badgeOverride: 'Featured' },
+  { id: 11, titleOverride: 'SMPIT Permata Mojokerto', subtitleOverride: 'Haflatul Ikhtitam · Grand Ballroom Photobooth', badgeOverride: 'Graduation' },
+  { id: 5, titleOverride: 'Rafi & Zulfa Wedding', subtitleOverride: 'Floral Wedding · Custom Botanical Frame', badgeOverride: 'Popular' },
+  { id: 6, titleOverride: 'Ilham & Arivia Wedding', subtitleOverride: 'Wedding Reception · 4R Unlimited Print', badgeOverride: 'Wedding' },
+  { id: 10, titleOverride: 'Salman & Nisa Wedding', subtitleOverride: 'Emerald & Gold Frame · Wedding Hall', badgeOverride: 'Wedding' },
+  { id: 8, titleOverride: "Michelle's 12th Birthday", subtitleOverride: 'Birthday Party · Custom Photostrip Cut', badgeOverride: 'Photostrip' },
+  { id: 7, titleOverride: 'Royhan & Tasya Wedding', subtitleOverride: 'Grand Chandelier Ballroom · Wedding Booth', badgeOverride: 'Wedding' },
+  { id: 9, titleOverride: 'SDIT Permata Angkatan XIX', subtitleOverride: 'Haflah Ikhtitam · Custom Frame & QR Soft File', badgeOverride: 'School Event' },
+];
+
+export const CURATED_PORTFOLIO_ITEMS: PhotoboothItemProps[] = CURATED_ORDER.map((spec) => {
+  const base = portfolioItems.find((p) => p.id === spec.id) ?? portfolioItems[0];
+  return {
+    ...base,
+    title: spec.titleOverride ?? base.title,
+    subtitle: spec.subtitleOverride ?? base.subtitle,
+    badge: spec.badgeOverride ?? base.badge,
+  };
+});
+
+export const CURATED_HERO_POLAROIDS = [
+  {
+    id: 'p-pambudi',
+    src: '/komukuna-event/process/hasil-cetak12.jpeg',
+    caption: 'Pambudi & Atikah Wedding',
+    meta: 'Custom Maroon Frame · 4R Print',
+    rotate: -2.5,
+  },
+  {
+    id: 'p-smpit',
+    src: '/komukuna-event/process/hasil-cetak11.jpeg',
+    caption: 'SMPIT Permata Mojokerto',
+    meta: 'Grand Ballroom · Haflatul Ikhtitam',
+    rotate: 2.5,
+  },
+  {
+    id: 'p-rafi',
+    src: '/komukuna-event/process/hasil-cetak5.jpg',
+    caption: 'Rafi & Zulfa Wedding',
+    meta: 'Floral Backdrop · Unlimited 4R',
+    rotate: -2,
+  },
+  {
+    id: 'p-michelle',
+    src: '/komukuna-event/process/hasil-cetak8.jpg',
+    caption: "Michelle's 12th Birthday",
+    meta: 'Custom Photostrip · Cetak 15 Detik',
+    rotate: 2,
+  },
+] as const;
+
+const CURATED_VIDEO_IDS = [10, 15, 34, 30];
+export const CURATED_VIDEOS_360 = CURATED_VIDEO_IDS.map(
+  (id) => videoItems.find((v) => v.id === id) ?? videoItems[0],
+);
 
 export function createStructuredData(path: string) {
   return {

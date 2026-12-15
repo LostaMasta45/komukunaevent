@@ -19,13 +19,13 @@ export default function MediaLightboxModal({
 }: {
   payload: LightboxPayload | null;
   onClose: () => void;
-  theme?: 'dark' | 'cream';
+  theme?: 'dark' | 'light';
 }) {
-  const [activeTab, setActiveTab] = useState<'video' | 'template' | 'print' | 'raw' | 'bts'>('template');
+  const [activeTab, setActiveTab] = useState<'video' | 'template' | 'print' | 'raw' | 'bts'>('print');
 
   useEffect(() => {
     if (!payload) return;
-    setActiveTab('template');
+    setActiveTab('print');
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
@@ -55,20 +55,20 @@ export default function MediaLightboxModal({
       <div
         className={`relative w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden rounded-3xl border shadow-2xl ${
           isDark
-            ? 'bg-[#111115] border-white/15 text-[#F5F2EB]'
-            : 'bg-[#FDFBF7] border-[#E2D9C8] text-[#1C1917]'
+            ? 'bg-[#14141A] border-white/15 text-[#F8F7FA]'
+            : 'bg-white border-[#E5DFEE] text-[#14121A]'
         }`}
       >
         <div
-          className={`flex items-center justify-between gap-4 px-5 py-4 border-b ${
-            isDark ? 'border-white/10' : 'border-[#E2D9C8]'
+          className={`flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 border-b ${
+            isDark ? 'border-white/10' : 'border-[#E5DFEE]'
           }`}
         >
           <div className="min-w-0">
-            <p className={`text-[11px] uppercase tracking-[0.18em] ${isDark ? 'text-[#D8C39E]' : 'text-[#8E244D]'}`}>
+            <p className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${isDark ? 'text-[#F596BA]' : 'text-[#B83267]'}`}>
               {payload.kind === 'album' ? payload.album.badge : '360° Videobooth Showcase'}
             </p>
-            <h3 className="truncate text-lg sm:text-xl font-semibold">
+            <h3 className="truncate text-base sm:text-xl font-bold">
               {payload.kind === 'album' ? plainTitle(payload.album.title) : payload.title}
             </h3>
           </div>
@@ -79,7 +79,7 @@ export default function MediaLightboxModal({
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors ${
               isDark
                 ? 'border-white/15 bg-white/5 hover:bg-white/15 text-white'
-                : 'border-[#E2D9C8] bg-[#F6F2EA] hover:bg-[#E2D9C8] text-[#1C1917]'
+                : 'border-[#E5DFEE] bg-[#F3EFF7] hover:bg-[#E5DFEE] text-[#14121A]'
             }`}
           >
             <X size={18} />
@@ -88,22 +88,22 @@ export default function MediaLightboxModal({
 
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           {payload.kind === 'video' ? (
-            <div className="mx-auto aspect-[9/16] max-h-[70dvh] w-full max-w-[380px] overflow-hidden rounded-2xl bg-black">
+            <div className="mx-auto aspect-[9/16] max-h-[70dvh] w-full max-w-[360px] overflow-hidden rounded-2xl bg-black">
               <OnDemandVideo
                 src={payload.src}
                 poster={getVideoThumbnail(payload.src)}
                 title={payload.title}
                 fullscreen
-                sizes="380px"
+                sizes="360px"
               />
             </div>
           ) : (
-            <div className="space-y-5">
+            <div className="space-y-4">
               <div className="flex flex-wrap gap-2">
                 {(
                   [
+                    ['print', 'Hasil Cetak'],
                     ['template', 'Template Custom'],
-                    ['print', 'Hasil Cetak 15s'],
                     ['raw', 'File Raw'],
                     ['bts', 'Foto BTS'],
                     ['video', 'Video BTS'],
@@ -113,14 +113,12 @@ export default function MediaLightboxModal({
                     key={key}
                     type="button"
                     onClick={() => setActiveTab(key)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       activeTab === key
-                        ? isDark
-                          ? 'bg-[#E85C90] text-white'
-                          : 'bg-[#1C1917] text-[#F6F2EA]'
+                        ? 'bg-[#E85C90] text-white'
                         : isDark
-                          ? 'bg-white/5 text-white/70 hover:bg-white/10'
-                          : 'bg-[#F6F2EA] text-[#635C54] hover:bg-[#E2D9C8]'
+                          ? 'bg-white/5 text-white/75 hover:bg-white/10'
+                          : 'bg-[#F3EFF7] text-[#5B5568] hover:bg-[#E5DFEE]'
                     }`}
                   >
                     {key === 'video' ? <Play size={13} /> : <Images size={13} />}
@@ -130,17 +128,17 @@ export default function MediaLightboxModal({
               </div>
 
               {activeTab === 'video' ? (
-                <div className="mx-auto aspect-[9/16] max-h-[62dvh] w-full max-w-[350px] overflow-hidden rounded-2xl bg-black">
+                <div className="mx-auto aspect-[9/16] max-h-[62dvh] w-full max-w-[340px] overflow-hidden rounded-2xl bg-black">
                   <OnDemandVideo
                     src={payload.album.videoSrc}
                     poster={payload.album.posterImage || payload.album.btsImage}
                     title={plainTitle(payload.album.title)}
                     fullscreen
-                    sizes="350px"
+                    sizes="340px"
                   />
                 </div>
               ) : (
-                <div className="relative mx-auto h-[58dvh] w-full overflow-hidden rounded-2xl bg-black/20">
+                <div className="relative mx-auto h-[55dvh] sm:h-[60dvh] w-full overflow-hidden rounded-2xl bg-black/15">
                   <Image
                     src={
                       activeTab === 'template'

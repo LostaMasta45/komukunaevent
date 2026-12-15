@@ -58,7 +58,7 @@ export default function CustomCursor({ variant = 'aperture' }: { variant?: Curso
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[90] hidden md:block"
+      className="pointer-events-none fixed left-0 top-0 z-[90] hidden lg:block"
       style={{
         x: springX,
         y: springY,
@@ -66,22 +66,20 @@ export default function CustomCursor({ variant = 'aperture' }: { variant?: Curso
       }}
     >
       <div
-        className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-[width,height,background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        className={`-translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-[width,height,background-color,border-color] duration-200 ease-out ${
           label
             ? isAperture
-              ? 'h-9 px-3.5 rounded-full bg-[#F5F2EB] text-[#09090B] border border-[#F5F2EB] shadow-lg'
-              : 'h-9 px-3.5 rounded-sm bg-[#1C1917] text-[#F6F2EA] border border-[#B9976B]/60 shadow-lg'
+              ? 'h-8 px-3.5 rounded-full bg-[#E85C90] text-white border border-[#F596BA]/60 shadow-lg'
+              : 'h-8 px-3.5 rounded-full bg-[#5D2E8E] text-white border border-[#E85C90]/50 shadow-lg'
             : active
-              ? isAperture
-                ? 'h-10 w-10 rounded-full border border-[#E85C90] bg-[#E85C90]/15'
-                : 'h-9 w-9 rounded-full border border-[#8E244D] bg-[#8E244D]/10'
+              ? 'h-9 w-9 rounded-full border border-[#E85C90] bg-[#E85C90]/15'
               : isAperture
-                ? 'h-6 w-6 rounded-full border border-[#D8C39E]/60 bg-transparent'
-                : 'h-3.5 w-3.5 rounded-full bg-[#1C1917]/80'
+                ? 'h-6 w-6 rounded-full border border-[#F596BA]/65 bg-transparent'
+                : 'h-3.5 w-3.5 rounded-full bg-[#5D2E8E]/80'
         }`}
       >
         {label ? (
-          <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em]">
+          <span className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em]">
             {label}
           </span>
         ) : isAperture ? (

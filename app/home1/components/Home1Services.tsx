@@ -12,26 +12,26 @@ export default function Home1Services() {
   const current = EXPERIENCE_STORIES[activeIdx];
 
   return (
-    <section id="layanan" className="home1-section-defer bg-[#09090B] py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="layanan" className="home1-section-defer bg-[#0F0F0F] py-16 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <Reveal>
           <div className="max-w-3xl">
-            <p className="home1-mono inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D8C39E]">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
               <Camera size={14} className="text-[#E85C90]" />
               01 · Photobooth Unlimited Studio
             </p>
-            <h2 className="home1-serif mt-4 text-4xl leading-[1.08] text-[#F5F2EB] sm:text-6xl">
-              Event <span className="italic text-[#D8C39E]">Next Level</span>, bukan sekadar kumpul.
+            <h2 className="mt-3 text-[clamp(1.75rem,4.8vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.025em] text-white text-balance">
+              Event <span className="text-[#E85C90]">Next Level</span>, bukan sekadar kumpul.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#A19E95] sm:text-lg">
+            <p className="mt-4 text-sm leading-relaxed text-[#A7A3B2] sm:text-base">
               Cetak 15 detik, kualitas studio DSLR, wajah glowing. Biarkan tamu pulang membawa souvenir fisik terbaik sekaligus soft file digital instan via QR.
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Left: Interactive 5-Step Experience List + 4 Core Specs */}
-          <div className="lg:col-span-6 space-y-8">
+        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-center">
+          {/* Interactive 5-Step Experience List + 4 Core Specs */}
+          <div className="min-w-0 space-y-7 lg:col-span-6">
             <div className="divide-y divide-white/10 border-y border-white/10">
               {EXPERIENCE_STORIES.map((story, idx) => {
                 const isActive = idx === activeIdx;
@@ -42,23 +42,23 @@ export default function Home1Services() {
                     onMouseEnter={() => setActiveIdx(idx)}
                     onClick={() => setActiveIdx(idx)}
                     data-cursor="PREVIEW"
-                    className={`group flex w-full items-start justify-between gap-4 py-4 text-left transition-colors duration-200 ${
-                      isActive ? 'text-[#F5F2EB]' : 'text-[#A19E95] hover:text-[#F5F2EB]'
+                    className={`group flex w-full items-start justify-between gap-3 py-3.5 text-left transition-colors duration-200 ${
+                      isActive ? 'text-white' : 'text-[#A7A3B2] hover:text-white'
                     }`}
                   >
-                    <div className="flex items-start gap-4">
+                    <div className="flex min-w-0 items-start gap-3.5">
                       <span
-                        className={`home1-mono pt-1 text-xs ${
-                          isActive ? 'text-[#E85C90]' : 'text-[#A19E95]/60'
+                        className={`pt-0.5 text-xs font-bold tabular-nums ${
+                          isActive ? 'text-[#E85C90]' : 'text-[#A7A3B2]/60'
                         }`}
                       >
                         {story.step}
                       </span>
-                      <div>
-                        <p className="text-base font-semibold sm:text-lg">{story.title}</p>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold sm:text-base">{story.title}</p>
                         <p
-                          className={`mt-1 text-sm leading-relaxed transition-opacity duration-200 ${
-                            isActive ? 'text-[#C9C5BC] opacity-100' : 'text-[#A19E95]/75 opacity-80'
+                          className={`mt-1 text-xs leading-relaxed sm:text-sm ${
+                            isActive ? 'text-[#D1CDD9]' : 'text-[#A7A3B2]/80'
                           }`}
                         >
                           {story.description}
@@ -67,8 +67,8 @@ export default function Home1Services() {
                     </div>
                     <ArrowUpRight
                       size={16}
-                      className={`mt-1 shrink-0 transition-transform duration-200 ${
-                        isActive ? 'text-[#D8C39E] translate-x-0.5 -translate-y-0.5' : 'opacity-30'
+                      className={`mt-0.5 shrink-0 transition-transform duration-200 ${
+                        isActive ? 'text-[#F596BA] translate-x-0.5 -translate-y-0.5' : 'opacity-30'
                       }`}
                     />
                   </button>
@@ -80,7 +80,7 @@ export default function Home1Services() {
               {PHOTOBOOTH_FEATURES.map((feat) => (
                 <li
                   key={feat}
-                  className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#111115] px-4 py-3 text-xs text-[#D6D3CB]"
+                  className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#16161C] px-4 py-3 text-xs leading-snug text-[#E2DFEA]"
                 >
                   <Check size={15} className="mt-0.5 shrink-0 text-[#E85C90]" />
                   <span>{feat}</span>
@@ -90,9 +90,9 @@ export default function Home1Services() {
           </div>
 
           {/* Right: 3D Tilt Studio Portrait Frame */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <TiltCard maxTilt={5} cursorLabel="STUDIO" className="mx-auto max-w-md lg:ml-auto lg:mr-0">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-white/15 bg-[#111115] shadow-2xl">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/15 bg-[#16161C] shadow-2xl">
                 <Image
                   key={current.src}
                   src={current.src}
@@ -102,12 +102,14 @@ export default function Home1Services() {
                   quality={72}
                   className="object-cover transition-opacity duration-300"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-6 pt-16">
-                  <span className="home1-mono text-[11px] uppercase tracking-[0.2em] text-[#D8C39E]">
-                    FRAME {current.step} / 05
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-5 pt-16 sm:p-6">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
+                    Tahap {current.step} / 05
                   </span>
-                  <h3 className="home1-serif mt-1 text-3xl text-white">{current.title}</h3>
-                  <p className="mt-1.5 text-sm text-[#D6D3CB]">{current.description}</p>
+                  <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">{current.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#D1CDD9] sm:text-sm">
+                    {current.description}
+                  </p>
                 </div>
               </div>
             </TiltCard>

@@ -10,7 +10,7 @@ import HomeBookingTrigger from '@/components/home-shared/HomeBookingTrigger';
 const NAV_LINKS = [
   { href: '#layanan', label: 'Photobooth' },
   { href: '#videobooth', label: 'Video 360°' },
-  { href: '#portofolio', label: 'Lookbook' },
+  { href: '#portofolio', label: 'Portofolio' },
   { href: '#pricing', label: 'Pricelist' },
   { href: '#faq', label: 'FAQ' },
 ];
@@ -30,21 +30,21 @@ export default function Home2Navbar() {
     <header
       className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
-          ? 'border-[#E2D9C8] bg-[#F6F2EA]/92 shadow-[0_8px_28px_rgba(28,25,23,0.06)] backdrop-blur-md'
-          : 'border-[#E2D9C8]/70 bg-[#F6F2EA]'
+          ? 'border-[#E5DFEE] bg-[#FAF9FC]/92 shadow-[0_8px_28px_rgba(20,18,26,0.06)] backdrop-blur-md'
+          : 'border-[#E5DFEE]/80 bg-[#FAF9FC]'
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
-        <Link href="/home2" aria-label="Komukuna Booth — Beranda" className="flex items-center gap-2">
-          <BrandLogo surface="light" priority className="!h-10 !w-24 sm:!h-11 sm:!w-28" sizes="112px" />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
+        <Link href="/home2" aria-label="Komukuna Booth — Beranda" className="flex shrink-0 items-center">
+          <BrandLogo surface="light" priority className="!h-9 !w-24 sm:!h-11 sm:!w-28" sizes="112px" />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label="Navigasi utama">
+        <nav className="hidden md:flex items-center gap-7" aria-label="Navigasi utama">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#635C54] transition-colors duration-200 hover:text-[#1C1917]"
+              className="text-sm font-medium text-[#5B5568] transition-colors duration-200 hover:text-[#14121A]"
             >
               {link.label}
             </a>
@@ -54,12 +54,12 @@ export default function Home2Navbar() {
         <div className="hidden md:flex items-center gap-4">
           <Link
             href="/portofolio"
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8E244D] hover:text-[#1C1917]"
+            className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5D2E8E] hover:text-[#E85C90]"
           >
             Arsip
           </Link>
           <Magnetic strength={0.18}>
-            <HomeBookingTrigger className="group inline-flex items-center gap-2 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#FDFBF7] transition-colors hover:bg-[#8E244D]">
+            <HomeBookingTrigger className="group inline-flex min-h-10 items-center gap-2 rounded-full bg-[#5D2E8E] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#E85C90]">
               Cek Tanggal
               <ArrowRight
                 size={14}
@@ -74,27 +74,34 @@ export default function Home2Navbar() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
           aria-expanded={menuOpen}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2D9C8] bg-[#FDFBF7] text-[#1C1917] md:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E5DFEE] bg-white text-[#14121A] md:hidden"
         >
           {menuOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-[#E2D9C8] bg-[#FDFBF7] px-5 py-4 md:hidden">
-          <nav className="flex flex-col gap-2">
+        <div className="border-t border-[#E5DFEE] bg-white px-4 py-4 shadow-lg md:hidden">
+          <nav className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F6F2EA]"
+                className="min-h-11 flex items-center rounded-xl px-3.5 text-sm font-medium text-[#14121A] hover:bg-[#F3EFF7]"
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-2">
-              <HomeBookingTrigger className="flex w-full items-center justify-center gap-2 rounded-full bg-[#8E244D] py-3 text-sm font-semibold text-[#FDFBF7]">
+            <Link
+              href="/portofolio"
+              onClick={() => setMenuOpen(false)}
+              className="min-h-11 flex items-center rounded-xl px-3.5 text-sm font-medium text-[#5D2E8E] hover:bg-[#F3EFF7]"
+            >
+              Arsip Portofolio
+            </Link>
+            <div className="pt-2 mt-1 border-t border-[#E5DFEE]">
+              <HomeBookingTrigger className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#E85C90] py-2.5 text-sm font-semibold text-white">
                 Cek Jadwal &amp; Booking
                 <ArrowRight size={15} />
               </HomeBookingTrigger>

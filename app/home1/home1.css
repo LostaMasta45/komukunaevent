@@ -1,34 +1,26 @@
 .home1-root {
-  --h1-bg: #09090B;
-  --h1-surface: #111115;
-  --h1-surface-2: #17171D;
-  --h1-ink: #F5F2EB;
-  --h1-muted: #A19E95;
-  --h1-gold: #D8C39E;
-  --h1-rose: #E85C90;
-  --h1-border: rgba(245, 242, 235, 0.10);
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  font-family: var(--font-h1-sans), system-ui, sans-serif;
-}
-
-.home1-serif {
-  font-family: var(--font-h1-serif), Georgia, serif;
-}
-
-.home1-mono {
-  font-family: var(--font-h1-mono), ui-monospace, monospace;
+  --h1-bg: #0F0F0F;
+  --h1-surface: #16161C;
+  --h1-surface-2: #1E1D26;
+  --h1-ink: #F8F7FA;
+  --h1-muted: #A7A3B2;
+  --h1-pink: #E85C90;
+  --h1-pink-soft: #F596BA;
+  --h1-purple: #5D2E8E;
+  --h1-purple-soft: #B695F5;
+  --h1-border: rgba(255, 255, 255, 0.10);
+  font-family: var(--font-h1-sans), system-ui, -apple-system, sans-serif;
 }
 
 .home1-root section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 88px;
 }
 
 .home1-root :is(button, a, input, [tabindex]):focus-visible {
-  outline: 2px solid #D8C39E;
+  outline: 2px solid #F596BA;
   outline-offset: 3px;
 }
 
-/* Content-visibility for below-the-fold sections to boost initial paint */
 .home1-section-defer {
   content-visibility: auto;
   contain-intrinsic-size: auto 760px;
@@ -58,7 +50,7 @@
   }
 }
 
-/* Subtle GPU conic border beam for Best Seller Gold card */
+/* Komukuna Pink -> Purple GPU conic border beam for Best Seller Gold card */
 @keyframes home1-beam-spin {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
@@ -84,16 +76,15 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 240deg,
-    rgba(216, 195, 158, 0.85) 295deg,
-    rgba(232, 92, 144, 0.9) 330deg,
+    transparent 230deg,
+    rgba(232, 92, 144, 0.95) 295deg,
+    rgba(139, 92, 246, 0.9) 335deg,
     transparent 360deg
   );
   animation: home1-beam-spin 7s linear infinite;
   pointer-events: none;
 }
 
-/* Subtle darkroom tally pulse */
 @keyframes home1-tally {
   0%, 100% {
     opacity: 1;
@@ -109,12 +100,11 @@
   animation: home1-tally 2.2s ease-in-out infinite;
 }
 
-/* Viewfinder corner brackets */
 .home1-corner {
   position: absolute;
   width: 18px;
   height: 18px;
-  border-color: rgba(216, 195, 158, 0.45);
+  border-color: rgba(245, 150, 186, 0.45);
   pointer-events: none;
 }
 

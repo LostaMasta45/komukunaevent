@@ -5,13 +5,12 @@ import { UNLIMITED_CONTRAST, USP_ITEMS } from '@/lib/homepage-data';
 
 export default function Home2USP() {
   return (
-    <section id="usp" className="home2-section-defer bg-[#F6F2EA] py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left: Matted Gallery Frame */}
-          <div className="lg:col-span-6">
-            <div className="home2-polaroid-shadow rounded-[2rem] border border-[#E2D9C8] bg-[#FDFBF7] p-5 sm:p-7">
-              <div className="overflow-hidden rounded-2xl bg-[#1B1715]">
+    <section id="usp" className="home2-section-defer bg-[#FAF9FC] py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="home2-polaroid-shadow rounded-3xl border border-[#E5DFEE] bg-white p-4 sm:p-6">
+              <div className="overflow-hidden rounded-2xl bg-[#0F0F0F]">
                 <Image
                   src="/komukuna-event/template-showcase.png"
                   alt="Komukuna Custom Templates Showcase"
@@ -22,53 +21,54 @@ export default function Home2USP() {
                   className="h-auto w-full object-contain"
                 />
               </div>
-              <div className="mt-4 flex items-center justify-between text-xs text-[#635C54]">
-                <span className="font-semibold text-[#1C1917]">100% Custom Frame Design</span>
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B5568]">
+                <span className="font-semibold text-[#5D2E8E]">100% Custom Frame Design</span>
                 <span>4R · Photostrip · Video Overlay</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Editorial USP + Contrast Ledger */}
-          <div className="lg:col-span-6 space-y-7">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
             <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8E244D]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B83267]">
                 Mengapa Komukuna Berbeda
               </p>
-              <h2 className="home2-serif mt-3 text-4xl leading-[1.03] text-[#1C1917] sm:text-5xl">
+              <h2 className="mt-2.5 text-[clamp(1.75rem,4.5vw,3rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#14121A] text-balance">
                 Bukan Sekadar Tempel Logo.{' '}
-                <span className="italic text-[#8E244D]">Didesain Khusus</span> untuk Acara Anda.
+                <span className="text-[#5D2E8E]">Didesain Khusus</span> untuk Acara Anda.
               </h2>
             </Reveal>
 
-            <div className="divide-y divide-[#E2D9C8] border-y border-[#E2D9C8]">
+            <div className="divide-y divide-[#E5DFEE] border-y border-[#E5DFEE]">
               {USP_ITEMS.map((item, idx) => (
-                <div key={item.id} className="flex items-start gap-4 py-4">
-                  <span className="home2-serif text-2xl italic text-[#8E244D]">
+                <div key={item.id} className="flex items-start gap-3.5 py-4">
+                  <span className="text-sm font-extrabold text-[#E85C90] tabular-nums pt-0.5">
                     0{idx + 1}
                   </span>
-                  <div>
-                    <h3 className="text-base font-semibold text-[#1C1917]">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#635C54]">{item.desc}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#14121A] sm:text-base">{item.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5B5568] sm:text-sm">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#E2D9C8] bg-[#EFE9DC] p-4">
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A3B3B]">
+              <div className="rounded-2xl border border-red-200 bg-red-50/70 p-4">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold text-red-700">
                   <X size={14} /> Vendor Lain
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#635C54]">
+                <p className="mt-1.5 text-xs leading-relaxed text-red-900/80">
                   {UNLIMITED_CONTRAST.otherVendor}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#8E244D]/30 bg-[#FDFBF7] p-4">
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E244D]">
-                  <Check size={14} /> Komukuna Booth
+              <div className="rounded-2xl border border-[#E85C90]/35 bg-[#E85C90]/[0.06] p-4">
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B83267]">
+                  <Check size={14} className="text-[#E85C90]" /> Komukuna Booth
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#1C1917]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#14121A]">
                   {UNLIMITED_CONTRAST.komukuna}
                 </p>
               </div>
