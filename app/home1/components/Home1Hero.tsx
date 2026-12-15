@@ -1,129 +1,165 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import Image from '@/components/OptimizedImage';
 import Magnetic from '@/components/home-shared/motion/Magnetic';
 import NumberTicker from '@/components/home-shared/motion/NumberTicker';
 import HomeBookingTrigger from '@/components/home-shared/HomeBookingTrigger';
-import { HERO_COPY, TRUST_STATS } from '@/lib/homepage-data';
+import { HOME1_COPY, HOME1_HERO_WALL } from '@/lib/homepage-data';
+
+const COL_A = [HOME1_HERO_WALL[0], HOME1_HERO_WALL[1], HOME1_HERO_WALL[2]];
+const COL_B = [HOME1_HERO_WALL[3], HOME1_HERO_WALL[4], HOME1_HERO_WALL[5]];
 
 export default function Home1Hero() {
-  const [phraseIdx, setPhraseIdx] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = window.setInterval(() => {
-      setPhraseIdx((i) => (i + 1) % HERO_COPY.rotatingPhrases.length);
-    }, 3200);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
-    <section className="relative flex min-h-svh flex-col justify-between overflow-hidden bg-[#0F0F0F] pt-24 pb-10 sm:pt-32 sm:pb-14">
-      {/* Instant-LCP photographic backdrop */}
-      <div className="absolute inset-0">
-        <Image
-          src="/komukuna-event/hero-bg.jpg"
-          alt="Komukuna Photobooth & 360 Videobooth Experience"
-          fill
-          priority
-          sizes="100vw"
-          quality={60}
-          className="object-cover opacity-35"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(15,15,15,0.85) 0%, rgba(15,15,15,0.52) 45%, rgba(15,15,15,0.98) 100%)',
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(55% 45% at 72% 28%, rgba(93,46,142,0.28) 0%, transparent 70%), radial-gradient(45% 40% at 24% 62%, rgba(232,92,144,0.16) 0%, transparent 70%)',
-          }}
-        />
-      </div>
+    <section className="home1-grid-bg relative overflow-hidden bg-[#0F0F0F] pt-24 pb-14 sm:pt-28 sm:pb-20">
+      {/* Stage Ambient Glow — Brand Purple & Pink only, no legacy hero-bg.jpg */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(50% 45% at 18% 22%, rgba(93,46,142,0.34) 0%, transparent 70%), radial-gradient(45% 40% at 82% 72%, rgba(232,92,144,0.2) 0%, transparent 72%)',
+        }}
+      />
 
-      {/* Camera Viewfinder Corners (Desktop only) */}
-      <div className="pointer-events-none absolute inset-6 hidden lg:block" aria-hidden="true">
-        <span className="home1-corner left-0 top-0 border-l border-t" />
-        <span className="home1-corner right-0 top-0 border-r border-t" />
-        <span className="home1-corner bottom-0 left-0 border-b border-l" />
-        <span className="home1-corner bottom-0 right-0 border-b border-r" />
-      </div>
-
-      {/* Top Status Bar */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-          <div className="inline-flex items-center gap-2">
-            <span className="home1-tally-dot h-2 w-2 shrink-0 rounded-full bg-[#E85C90]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F596BA] leading-snug sm:text-xs">
-              {HERO_COPY.eyebrow}
-            </span>
-          </div>
-          <span className="hidden text-xs font-medium tracking-[0.1em] text-[#A7A3B2] md:inline">
-            DSLR Studio · Cetak 15 Detik · 360° Slow-Mo
-          </span>
-        </div>
-      </div>
-
-      {/* Main Editorial Headline */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
-        <div className="max-w-4xl">
-          <h1 className="text-[clamp(2rem,7.2vw,4.75rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white text-balance">
-            <span className="block">{HERO_COPY.headlinePrefix}</span>
-            <span
-              key={phraseIdx}
-              className="mt-1 block bg-gradient-to-r from-[#F596BA] via-[#E85C90] to-[#B695F5] bg-clip-text text-transparent transition-opacity duration-300"
-            >
-              {HERO_COPY.rotatingPhrases[phraseIdx]}
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#D1CDD9] sm:mt-6 sm:text-lg">
-            {HERO_COPY.subheadline}
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-            <Magnetic className="w-full sm:w-auto">
-              <HomeBookingTrigger className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#E85C90] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(232,92,144,0.3)] transition-[background-color,transform] duration-200 hover:bg-[#d64a7e] active:scale-[0.98]">
-                {HERO_COPY.primaryCta}
-                <ArrowUpRight size={17} />
-              </HomeBookingTrigger>
-            </Magnetic>
-
-            <Magnetic strength={0.16} className="w-full sm:w-auto">
-              <a
-                href="#portofolio"
-                data-cursor="EXPLORE"
-                className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white transition-[background-color,border-color,transform] duration-200 hover:border-[#F596BA] hover:bg-white/[0.08] active:scale-[0.98]"
-              >
-                {HERO_COPY.secondaryCta}
-                <ArrowDownRight size={17} />
-              </a>
-            </Magnetic>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Trust Metrics Bar — Impeccable Mobile Scaling */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-8">
-        <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-5 sm:gap-8 sm:pt-6">
-          {TRUST_STATS.map((stat) => (
-            <div key={stat.id} className="min-w-0">
-              <p className="text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                <NumberTicker value={stat.value} suffix={stat.suffix} />
-              </p>
-              <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F596BA] leading-tight sm:text-xs sm:tracking-[0.12em]">
-                {stat.label}
-              </p>
-              <p className="mt-0.5 hidden text-xs text-[#A7A3B2] sm:block">{stat.detail}</p>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left 7 Columns — Direct Event-Director Copy */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E85C90]/30 bg-[#E85C90]/10 px-3.5 py-1.5 text-[11px] font-semibold text-[#F596BA] sm:text-xs">
+              <Sparkles size={13} className="shrink-0 text-[#E85C90]" />
+              <span>{HOME1_COPY.eyebrow}</span>
             </div>
-          ))}
+
+            <h1 className="mt-5 text-[clamp(2rem,6.8vw,4.1rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white text-balance">
+              <span className="block">{HOME1_COPY.headlineTop}</span>
+              <span className="mt-1 block bg-gradient-to-r from-[#F596BA] via-[#E85C90] to-[#B695F5] bg-clip-text text-transparent">
+                {HOME1_COPY.headlineAccent}
+              </span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#D1CDD9] sm:text-base lg:text-lg">
+              {HOME1_COPY.subheadline}
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+              <Magnetic className="w-full sm:w-auto">
+                <HomeBookingTrigger className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#E85C90] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(232,92,144,0.3)] transition-colors hover:bg-[#d64a7e] active:scale-[0.98] sm:w-auto">
+                  {HOME1_COPY.primaryCta}
+                  <ArrowUpRight size={17} />
+                </HomeBookingTrigger>
+              </Magnetic>
+
+              <Magnetic strength={0.14} className="w-full sm:w-auto">
+                <a
+                  href="#harga"
+                  data-cursor="PRICELIST"
+                  className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#B695F5] hover:bg-white/[0.08] active:scale-[0.98] sm:w-auto"
+                >
+                  {HOME1_COPY.secondaryCta}
+                  <ArrowDownRight size={17} />
+                </a>
+              </Magnetic>
+            </div>
+
+            {/* Proof Metrics Bar */}
+            <div className="mt-9 grid grid-cols-3 gap-3 border-t border-white/10 pt-5 sm:mt-11 sm:gap-6 sm:pt-6">
+              {HOME1_COPY.stats.map((stat) => (
+                <div key={stat.id} className="min-w-0">
+                  <p className="text-2xl font-extrabold tracking-tight text-white tabular-nums sm:text-3xl lg:text-4xl">
+                    <NumberTicker value={stat.value} suffix={stat.suffix} />
+                  </p>
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F596BA] leading-tight sm:text-xs">
+                    {stat.label}
+                  </p>
+                  <p className="mt-0.5 hidden text-xs text-[#A7A3B2] sm:block">{stat.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right 5 Columns — Mobile 2x2 Crisp Grid / Desktop Dual-Column Kinetic Photo Wall */}
+          <div className="min-w-0 lg:col-span-5">
+            {/* Mobile & Tablet Clean 2x2 Grid */}
+            <div className="grid grid-cols-2 gap-3 lg:hidden">
+              {HOME1_HERO_WALL.slice(0, 4).map((photo, idx) => (
+                <div
+                  key={photo.id}
+                  className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#16141C]"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    priority={idx < 2}
+                    sizes="(max-width: 639px) 46vw, 44vw"
+                    quality={70}
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F0F0F]/90 via-[#0F0F0F]/35 to-transparent p-2.5 pt-8">
+                    <span className="inline-block rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+                      {photo.tag}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Kinetic Opposing Filmstrip Columns */}
+            <div className="home1-wall-group relative hidden h-[560px] overflow-hidden rounded-3xl border border-white/10 bg-[#14121B]/80 p-3 lg:block">
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-[#0F0F0F] to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#0F0F0F] to-transparent" />
+
+              <div className="grid h-full grid-cols-2 gap-3">
+                <div className="home1-wall-up flex flex-col gap-3">
+                  {[...COL_A, ...COL_A].map((photo, idx) => (
+                    <div
+                      key={`a-${photo.id}-${idx}`}
+                      className="relative aspect-[4/5] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#1A1722]"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        priority={idx < 2}
+                        sizes="240px"
+                        quality={72}
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F0F0F]/85 to-transparent p-2.5 pt-7">
+                        <span className="inline-block rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#F596BA]">
+                          {photo.tag}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="home1-wall-down flex flex-col gap-3">
+                  {[...COL_B, ...COL_B].map((photo, idx) => (
+                    <div
+                      key={`b-${photo.id}-${idx}`}
+                      className="relative aspect-[4/5] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#1A1722]"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="240px"
+                        quality={72}
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F0F0F]/85 to-transparent p-2.5 pt-7">
+                        <span className="inline-block rounded-full bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold text-[#B695F5]">
+                          {photo.tag}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

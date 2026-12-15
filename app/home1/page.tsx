@@ -4,7 +4,6 @@ import Home1Hero from './components/Home1Hero';
 import Home1Partners from './components/Home1Partners';
 import Home1Services from './components/Home1Services';
 import Home1Videobooth from './components/Home1Videobooth';
-import Home1USP from './components/Home1USP';
 import Home1Portfolio from './components/Home1Portfolio';
 import Home1Pricing from './components/Home1Pricing';
 import Home1ProcessFaq from './components/Home1ProcessFaq';
@@ -28,7 +27,6 @@ export default function Home1Page() {
       <Home1Partners />
       <Home1Services />
       <Home1Videobooth />
-      <Home1USP />
       <Home1Portfolio />
       <Home1Pricing />
       <Home1ProcessFaq />

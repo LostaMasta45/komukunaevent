@@ -2,10 +2,9 @@ import CustomCursor from '@/components/home-shared/motion/CustomCursor';
 import Home2Navbar from './components/Home2Navbar';
 import Home2Hero from './components/Home2Hero';
 import Home2Partners from './components/Home2Partners';
+import Home2Portfolio from './components/Home2Portfolio';
 import Home2Services from './components/Home2Services';
 import Home2Videobooth from './components/Home2Videobooth';
-import Home2USP from './components/Home2USP';
-import Home2Portfolio from './components/Home2Portfolio';
 import Home2Pricing from './components/Home2Pricing';
 import Home2ProcessFaq from './components/Home2ProcessFaq';
 import Home2Footer from './components/Home2Footer';
@@ -26,10 +25,9 @@ export default function Home2Page() {
       <Home2Navbar />
       <Home2Hero />
       <Home2Partners />
+      <Home2Portfolio />
       <Home2Services />
       <Home2Videobooth />
-      <Home2USP />
-      <Home2Portfolio />
       <Home2Pricing />
       <Home2ProcessFaq />
       <Home2Footer />

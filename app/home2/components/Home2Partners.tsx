@@ -1,36 +1,37 @@
 import Image from '@/components/OptimizedImage';
-import Marquee from '@/components/home-shared/motion/Marquee';
 import { partnerAssets } from '@/components/komukuna-event/partner-assets';
+import { HOME2_COPY } from '@/lib/homepage-data';
 
 export default function Home2Partners() {
+  const repeated = [...partnerAssets, ...partnerAssets];
+
   return (
-    <section className="border-y border-[#E5DFEE] bg-[#F3EFF7] py-10">
-      <div className="mx-auto mb-6 flex max-w-6xl flex-col justify-between gap-1 px-4 sm:flex-row sm:items-end sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5D2E8E]">
-          Dipercaya Instansi, Sekolah &amp; Event Terbaik
-        </p>
-        <p className="text-xs text-[#5B5568]">
-          Jombang · Mojokerto · Corporate &amp; Wedding Partner
-        </p>
+    <section className="border-y border-[#E5DFEE] bg-white py-7 sm:py-9">
+      <div className="mx-auto max-w-6xl px-4 text-center sm:px-8">
+        <p className="text-xs font-semibold text-[#5B5568] sm:text-sm">{HOME2_COPY.partnersLabel}</p>
       </div>
 
-      <Marquee durationSec={44}>
-        {partnerAssets.map((partner) => (
-          <div
-            key={partner.logo}
-            className="flex h-14 w-32 shrink-0 items-center justify-center rounded-xl border border-[#E5DFEE] bg-white px-3.5 py-2 opacity-85 grayscale transition-[opacity,filter] duration-300 hover:opacity-100 hover:grayscale-0 sm:h-16 sm:w-36"
-          >
-            <Image
-              src={partner.logo}
-              alt={`Logo partner ${partner.name}`}
-              width={112}
-              height={48}
-              sizes="112px"
-              className="h-full w-full object-contain"
-            />
-          </div>
-        ))}
-      </Marquee>
+      <div className="relative mt-5 overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent sm:w-24" />
+
+        <div className="home2-marquee-track items-center gap-6 sm:gap-10">
+          {repeated.map((partner, idx) => (
+            <div
+              key={`${partner.name}-${idx}`}
+              className="flex h-12 shrink-0 items-center justify-center rounded-xl border border-[#E5DFEE] bg-[#FAF9FC] px-4 sm:h-14 sm:px-5"
+            >
+              <Image
+                src={partner.logo}
+                alt={partner.name}
+                width={104}
+                height={40}
+                className="max-h-7 w-auto object-contain opacity-85 transition-opacity hover:opacity-100 sm:max-h-8"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

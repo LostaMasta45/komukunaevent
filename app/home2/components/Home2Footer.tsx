@@ -1,121 +1,104 @@
 import Link from 'next/link';
-import { Camera, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import BrandLogo from '@/components/branding/BrandLogo';
+import { ArrowRight, Instagram, Mail, MapPin, Phone } from 'lucide-react';
+import Image from '@/components/OptimizedImage';
+import HomeBookingTrigger from '@/components/home-shared/HomeBookingTrigger';
 import {
   CONTACT_EMAIL,
+  HOME2_COPY,
   INSTAGRAM_URL,
   PHONE_DISPLAY,
   TIKTOK_URL,
-  buildWhatsAppUrl,
 } from '@/lib/homepage-data';
 
 export default function Home2Footer() {
   return (
-    <>
-      <footer className="bg-[#0F0F0F] pt-14 pb-24 text-white sm:pb-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
-            <div>
-              <Link href="/home2" aria-label="Komukuna Studio" className="inline-block">
-                <BrandLogo surface="dark" className="!h-16 !w-28 sm:!h-20 sm:!w-32" sizes="128px" />
-              </Link>
-              <p className="mt-4 text-sm leading-relaxed text-[#A7A3B2]">
-                #MomenSempurna BersamaKomukuna. Mengabadikan momen terindah Anda menjadi kenangan cetak &amp; digital yang abadi.
-              </p>
-            </div>
+    <footer className="border-t border-[#E5DFEE] bg-white pt-14 pb-10 sm:pt-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        {/* Framed Editorial Closing Card */}
+        <div className="rounded-3xl border border-[#E5DFEE] bg-gradient-to-br from-[#F7F1FB] via-white to-[#FDF1F6] p-6 text-center sm:p-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B83267]">
+            {HOME2_COPY.closingEyebrow}
+          </p>
+          <h2 className="mx-auto mt-2.5 max-w-2xl text-[clamp(1.5rem,4.2vw,2.5rem)] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#14121A] text-balance">
+            {HOME2_COPY.closingTitle}
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#5B5568] sm:text-base">
+            {HOME2_COPY.closingSub}
+          </p>
+          <div className="mt-7 flex justify-center">
+            <HomeBookingTrigger className="inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-[#5D2E8E] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(93,46,142,0.24)] transition-colors hover:bg-[#E85C90] sm:w-auto">
+              {HOME2_COPY.closingCta}
+              <ArrowRight size={16} />
+            </HomeBookingTrigger>
+          </div>
+        </div>
 
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#F596BA]">
-                Layanan
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#A7A3B2]">
-                <li><a href="#layanan" className="hover:text-white">Photobooth Unlimited</a></li>
-                <li><a href="#videobooth" className="hover:text-white">Video Booth 360°</a></li>
-                <li><a href="#usp" className="hover:text-white">Custom Template</a></li>
-                <li><Link href="/portofolio" className="hover:text-white">Arsip Portofolio</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#F596BA]">
-                Kontak
-              </h2>
-              <ul className="mt-4 space-y-3 text-sm text-[#A7A3B2]">
-                <li className="flex items-center gap-2.5">
-                  <Phone size={15} className="shrink-0 text-[#E85C90]" />
-                  <a
-                    href={buildWhatsAppUrl('Halo Komukuna, saya mau tanya jadwal & pricelist.')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    {PHONE_DISPLAY}
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Mail size={15} className="shrink-0 text-[#B695F5]" />
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="break-all hover:text-white">
-                    {CONTACT_EMAIL}
-                  </a>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <MapPin size={15} className="shrink-0 text-[#B695F5]" />
-                  <span>Jombang &amp; Mojokerto, Indonesia</span>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#F596BA]">
-                Ikuti Kami
-              </h2>
-              <div className="mt-4 flex gap-3">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram Komukuna Studio"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-[#E85C90] hover:bg-[#E85C90]"
-                >
-                  <Instagram size={18} />
-                </a>
-                <a
-                  href={TIKTOK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="TikTok Komukuna Studio"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:border-[#5D2E8E] hover:bg-[#5D2E8E]"
-                >
-                  <Camera size={18} />
-                </a>
-              </div>
-              <p className="mt-3 text-xs text-[#A7A3B2]">@komukunastudio</p>
-            </div>
+        {/* Clean Minimal Footer Columns */}
+        <div className="mt-12 grid gap-8 border-t border-[#E5DFEE] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2">
+            <Image
+              src="/brand/komukuna-dark.png"
+              alt="Komukuna Booth"
+              width={130}
+              height={36}
+              className="h-8 w-auto object-contain"
+            />
+            <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#5B5568] sm:text-sm">
+              Partner Photobooth DSLR Unlimited dan Videobooth 360° untuk pernikahan, wisuda, ulang tahun, dan acara instansi di Jombang &amp; Mojokerto.
+            </p>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A7A3B2] sm:flex-row">
-            <p>&copy; {new Date().getFullYear()} Komukuna Studio. All rights reserved.</p>
-            <div className="flex gap-6">
-              <Link href="/kebijakan-privasi" className="hover:text-white">Kebijakan Privasi</Link>
-              <Link href="/syarat-ketentuan" className="hover:text-white">Syarat &amp; Ketentuan</Link>
+          <div className="space-y-2.5 text-xs text-[#5B5568] sm:text-sm">
+            <p className="font-bold text-[#14121A]">Hubungi Kami</p>
+            <p className="flex items-center gap-2">
+              <Phone size={14} className="shrink-0 text-[#E85C90]" />
+              {PHONE_DISPLAY}
+            </p>
+            <p className="flex items-center gap-2">
+              <Mail size={14} className="shrink-0 text-[#E85C90]" />
+              {CONTACT_EMAIL}
+            </p>
+            <p className="flex items-center gap-2">
+              <MapPin size={14} className="shrink-0 text-[#E85C90]" />
+              Jombang &amp; Mojokerto, Jawa Timur
+            </p>
+          </div>
+
+          <div className="space-y-2.5 text-xs text-[#5B5568] sm:text-sm">
+            <p className="font-bold text-[#14121A]">Eksplorasi</p>
+            <div className="flex flex-col gap-2">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#5D2E8E]"
+              >
+                <Instagram size={14} />
+                Instagram @komukunastudio
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#5D2E8E]"
+              >
+                TikTok @komukunastudio
+              </a>
+              <Link href="/portofolio" className="hover:text-[#5D2E8E]">
+                Portofolio Lengkap
+              </Link>
+              <Link href="/syarat-ketentuan" className="hover:text-[#5D2E8E]">
+                Syarat &amp; Ketentuan
+              </Link>
             </div>
           </div>
         </div>
-      </footer>
 
-      <a
-        href={buildWhatsAppUrl('Halo Komukuna, saya mau cek jadwal & pricelist Photobooth / Video 360.')}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cursor="CHAT WA"
-        aria-label="Chat WhatsApp Komukuna"
-        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#E5DFEE] bg-white px-4 py-2.5 text-xs font-semibold text-[#14121A] shadow-xl transition-transform duration-150 hover:border-[#E85C90] active:scale-[0.97]"
-      >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#25D366] text-white">
-          <MessageCircle size={14} />
-        </span>
-        <span>Chat Admin</span>
-      </a>
-    </>
+        <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-[#E5DFEE] pt-6 text-xs text-[#7D768C] sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Komukuna Booth. Seluruh hak cipta dilindungi.</p>
+          <p>Konsep Atelier Lookbook · /home2</p>
+        </div>
+      </div>
+    </footer>
   );
 }

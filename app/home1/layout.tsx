@@ -13,9 +13,9 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Komukuna Booth — Dark Studio | Photobooth & Videobooth 360° Jombang & Mojokerto',
+  title: 'Komukuna Booth — Studio Stage | Photobooth DSLR & Videobooth 360° Jombang & Mojokerto',
   description:
-    'Photobooth unlimited cetak 15 detik dan videobooth 360° profesional untuk wedding, corporate gathering, wisuda, dan party di Jombang & Mojokerto.',
+    'Tamu datang, antre foto, pulang bawa cetak 15 detik. Layanan Photobooth DSLR Unlimited dan Videobooth 360° di Jombang & Mojokerto.',
   icons: {
     icon: { url: brandIcons.dark, type: 'image/png', sizes: '64x64' },
     shortcut: brandIcons.dark,

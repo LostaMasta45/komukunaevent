@@ -1,119 +1,159 @@
 'use client';
 
-import { useState } from 'react';
-import { Camera, Check, ArrowUpRight } from 'lucide-react';
+import { Camera, Check, Infinity as InfinityIcon, Palette, Printer, QrCode, X } from 'lucide-react';
 import Image from '@/components/OptimizedImage';
-import Reveal from '@/components/home-shared/motion/Reveal';
-import TiltCard from '@/components/home-shared/motion/TiltCard';
-import { EXPERIENCE_STORIES, PHOTOBOOTH_FEATURES } from '@/lib/homepage-data';
+import SpotlightCard from '@/components/home-shared/motion/SpotlightCard';
+import { HOME1_COPY } from '@/lib/homepage-data';
 
 export default function Home1Services() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const current = EXPERIENCE_STORIES[activeIdx];
+  const c = HOME1_COPY.bentoCards;
 
   return (
-    <section id="layanan" className="home1-section-defer bg-[#0F0F0F] py-16 sm:py-28">
+    <section id="keunggulan" className="bg-[#0F0F0F] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <Reveal>
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
-              <Camera size={14} className="text-[#E85C90]" />
-              01 · Photobooth Unlimited Studio
-            </p>
-            <h2 className="mt-3 text-[clamp(1.75rem,4.8vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.025em] text-white text-balance">
-              Event <span className="text-[#E85C90]">Next Level</span>, bukan sekadar kumpul.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#A7A3B2] sm:text-base">
-              Cetak 15 detik, kualitas studio DSLR, wajah glowing. Biarkan tamu pulang membawa souvenir fisik terbaik sekaligus soft file digital instan via QR.
-            </p>
-          </div>
-        </Reveal>
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
+            {HOME1_COPY.bentoEyebrow}
+          </p>
+          <h2 className="mt-2 text-[clamp(1.65rem,4.5vw,2.85rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-white">
+            {HOME1_COPY.bentoHeading}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#A7A3B2] sm:text-base">
+            {HOME1_COPY.bentoSub}
+          </p>
+        </div>
 
-        <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-center">
-          {/* Interactive 5-Step Experience List + 4 Core Specs */}
-          <div className="min-w-0 space-y-7 lg:col-span-6">
-            <div className="divide-y divide-white/10 border-y border-white/10">
-              {EXPERIENCE_STORIES.map((story, idx) => {
-                const isActive = idx === activeIdx;
-                return (
-                  <button
-                    key={story.step}
-                    type="button"
-                    onMouseEnter={() => setActiveIdx(idx)}
-                    onClick={() => setActiveIdx(idx)}
-                    data-cursor="PREVIEW"
-                    className={`group flex w-full items-start justify-between gap-3 py-3.5 text-left transition-colors duration-200 ${
-                      isActive ? 'text-white' : 'text-[#A7A3B2] hover:text-white'
-                    }`}
-                  >
-                    <div className="flex min-w-0 items-start gap-3.5">
-                      <span
-                        className={`pt-0.5 text-xs font-bold tabular-nums ${
-                          isActive ? 'text-[#E85C90]' : 'text-[#A7A3B2]/60'
-                        }`}
-                      >
-                        {story.step}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold sm:text-base">{story.title}</p>
-                        <p
-                          className={`mt-1 text-xs leading-relaxed sm:text-sm ${
-                            isActive ? 'text-[#D1CDD9]' : 'text-[#A7A3B2]/80'
-                          }`}
-                        >
-                          {story.description}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowUpRight
-                      size={16}
-                      className={`mt-0.5 shrink-0 transition-transform duration-200 ${
-                        isActive ? 'text-[#F596BA] translate-x-0.5 -translate-y-0.5' : 'opacity-30'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
+        {/* 12-Column Interactive Dark Bento Grid */}
+        <div className="mt-9 grid gap-4 sm:mt-12 lg:grid-cols-12">
+          {/* Card 1 (7 cols) — Unlimited Comparison */}
+          <SpotlightCard
+            spotlightColor="rgba(232, 92, 144, 0.16)"
+            className="flex flex-col justify-between rounded-3xl border border-[#E85C90]/30 bg-gradient-to-br from-[#1B1424] via-[#16141C] to-[#121017] p-5 sm:p-7 lg:col-span-7"
+          >
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#E85C90]/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F596BA]">
+                <InfinityIcon size={14} />
+                {c.unlimitedLabel}
+              </div>
+              <h3 className="mt-4 text-xl font-bold leading-snug text-white sm:text-2xl">
+                {c.unlimitedTitle}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#D1CDD9]">{c.unlimitedBody}</p>
             </div>
 
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {PHOTOBOOTH_FEATURES.map((feat) => (
-                <li
-                  key={feat}
-                  className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#16161C] px-4 py-3 text-xs leading-snug text-[#E2DFEA]"
-                >
-                  <Check size={15} className="mt-0.5 shrink-0 text-[#E85C90]" />
-                  <span>{feat}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Right: 3D Tilt Studio Portrait Frame */}
-          <div className="min-w-0 lg:col-span-6">
-            <TiltCard maxTilt={5} cursorLabel="STUDIO" className="mx-auto max-w-md lg:ml-auto lg:mr-0">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/15 bg-[#16161C] shadow-2xl">
-                <Image
-                  key={current.src}
-                  src={current.src}
-                  alt={current.title}
-                  fill
-                  sizes="(max-width: 768px) 92vw, 448px"
-                  quality={72}
-                  className="object-cover transition-opacity duration-300"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-5 pt-16 sm:p-6">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
-                    Tahap {current.step} / 05
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#A7A3B2]">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/10 text-[#A7A3B2]">
+                    <X size={12} />
                   </span>
-                  <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">{current.title}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#D1CDD9] sm:text-sm">
-                    {current.description}
-                  </p>
+                  {c.otherVendorTitle}
                 </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#A7A3B2]">{c.otherVendorDesc}</p>
               </div>
-            </TiltCard>
-          </div>
+
+              <div className="rounded-2xl border border-[#E85C90]/35 bg-[#E85C90]/10 p-4">
+                <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#E85C90] text-white">
+                    <Check size={12} />
+                  </span>
+                  {c.komukunaTitle}
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-[#F5D6E3]">{c.komukunaDesc}</p>
+              </div>
+            </div>
+          </SpotlightCard>
+
+          {/* Card 2 (5 cols) — DSLR + Studio Lighting Visual */}
+          <SpotlightCard
+            spotlightColor="rgba(182, 149, 245, 0.16)"
+            className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#16141C] lg:col-span-5"
+          >
+            <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#1D1928]">
+              <Image
+                src="/komukuna-event/process/fotobts10.png"
+                alt="Hasil foto kamera DSLR dan studio flash Komukuna"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                quality={72}
+                className="object-cover object-top"
+              />
+              <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
+                <Camera size={12} className="text-[#F596BA]" />
+                DSLR + Studio Flash
+              </span>
+            </div>
+            <div className="p-5 sm:p-6">
+              <h3 className="text-lg font-bold text-white">{c.dslrTitle}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#A7A3B2]">{c.dslrDesc}</p>
+            </div>
+          </SpotlightCard>
+
+          {/* Card 3 (4 cols) — 15s Print */}
+          <SpotlightCard className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#16141C] lg:col-span-4">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1D1928]">
+              <Image
+                src="/komukuna-event/process/hasil-cetak8.jpg"
+                alt="Hasil cetak photostrip kering dalam 15 detik"
+                fill
+                sizes="(max-width: 1024px) 100vw, 32vw"
+                quality={70}
+                className="object-cover"
+              />
+            </div>
+            <div className="p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#F596BA]">
+                <Printer size={14} />
+                4R &amp; Photostrip
+              </div>
+              <h3 className="mt-2 text-base font-bold text-white sm:text-lg">{c.printTitle}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#A7A3B2]">{c.printDesc}</p>
+            </div>
+          </SpotlightCard>
+
+          {/* Card 4 (4 cols) — Custom Frame */}
+          <SpotlightCard className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#16141C] lg:col-span-4">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1D1928]">
+              <Image
+                src="/komukuna-event/process/hasil-template12.png"
+                alt="Desain frame custom mengikuti undangan pengantin"
+                fill
+                sizes="(max-width: 1024px) 100vw, 32vw"
+                quality={70}
+                className="object-cover"
+              />
+            </div>
+            <div className="p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#B695F5]">
+                <Palette size={14} />
+                Gratis Desain Custom
+              </div>
+              <h3 className="mt-2 text-base font-bold text-white sm:text-lg">{c.frameTitle}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#A7A3B2]">{c.frameDesc}</p>
+            </div>
+          </SpotlightCard>
+
+          {/* Card 5 (4 cols) — QR Soft File */}
+          <SpotlightCard className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#16141C] lg:col-span-4">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#1D1928]">
+              <Image
+                src="/komukuna-event/process/exp-crowd.JPG"
+                alt="Tamu acara antre dan mengunduh soft file via QR code"
+                fill
+                sizes="(max-width: 1024px) 100vw, 32vw"
+                quality={70}
+                className="object-cover"
+              />
+            </div>
+            <div className="p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#F596BA]">
+                <QrCode size={14} />
+                QR &amp; Galeri Online
+              </div>
+              <h3 className="mt-2 text-base font-bold text-white sm:text-lg">{c.qrTitle}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#A7A3B2]">{c.qrDesc}</p>
+            </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

@@ -1,88 +1,125 @@
-import { Aperture, Check } from 'lucide-react';
-import OnDemandVideo from '@/components/komukuna-event/OnDemandVideo';
-import TiltCard from '@/components/home-shared/motion/TiltCard';
-import Reveal from '@/components/home-shared/motion/Reveal';
-import { cloudinaryVideoboothVideos } from '@/lib/cloudinary-videos';
-import { VIDEOBOOTH_FEATURES } from '@/lib/homepage-data';
+'use client';
+
+import { useState } from 'react';
+import { ArrowUpRight, CheckCircle2, Play, RotateCw, Volume2, VolumeX } from 'lucide-react';
+import HomeBookingTrigger from '@/components/home-shared/HomeBookingTrigger';
+import { CURATED_VIDEOS_360, HOME1_COPY } from '@/lib/homepage-data';
 
 export default function Home1Videobooth() {
-  return (
-    <section
-      id="videobooth"
-      className="home1-section-defer relative overflow-hidden border-y border-white/10 bg-[#131318] py-16 sm:py-28"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(45% 55% at 22% 50%, rgba(93,46,142,0.22) 0%, transparent 72%)',
-        }}
-      />
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [muted, setMuted] = useState(true);
+  const activeVideo = CURATED_VIDEOS_360[activeIdx] ?? CURATED_VIDEOS_360[0];
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
-          {/* Left: 3D Tilt Vertical 360 Cinema Frame */}
+  return (
+    <section id="videobooth" className="border-t border-white/10 bg-[#131119] py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left 5 Cols — Interactive 9:16 360° Theater */}
           <div className="min-w-0 lg:col-span-5">
-            <TiltCard maxTilt={6} cursorLabel="PLAY 360°" className="mx-auto max-w-[300px] sm:max-w-[330px]">
-              <div className="relative rounded-[2rem] border border-white/15 bg-[#0F0F0F] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
-                <div className="relative aspect-[9/16] overflow-hidden rounded-[1.5rem] bg-black">
-                  <OnDemandVideo
-                    src={cloudinaryVideoboothVideos['majapahit-run']}
-                    poster="/komukuna-event/hero-bg.jpg"
-                    title="360 Videobooth Komukuna"
-                    sizes="(max-width: 639px) 280px, 320px"
-                  />
+            <div className="mx-auto max-w-[320px] sm:max-w-[350px]">
+              <div className="relative aspect-[9/16] overflow-hidden rounded-[28px] border border-white/15 bg-[#0A090F] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+                <video
+                  key={activeVideo.src}
+                  src={activeVideo.src}
+                  autoPlay
+                  loop
+                  muted={muted}
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 to-transparent" />
+
+                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-[#F596BA] backdrop-blur-sm">
+                    <RotateCw size={12} />
+                    360° Live Reel
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMuted((m) => !m)}
+                    aria-label={muted ? 'Nyalakan suara video' : 'Bisukan suara video'}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-[#E85C90]"
+                  >
+                    {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+                  </button>
                 </div>
-                <div className="mt-3 flex items-center justify-between px-2 pb-1">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
-                    <span className="home1-tally-dot h-2 w-2 rounded-full bg-[#E85C90]" />
-                    360° Slow-Mo
-                  </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B695F5]">
-                    Viral Ready
-                  </span>
+
+                <div className="absolute bottom-4 left-4 right-4">
+                  <p className="text-xs font-semibold text-white">
+                    Clip 0{activeIdx + 1} · Videobooth 360° Komukuna
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#D1CDD9]">
+                    Slow-mo + musik + kirim QR langsung
+                  </p>
                 </div>
               </div>
-            </TiltCard>
+
+              {/* 4-Reel Switcher */}
+              <div className="mt-3.5 grid grid-cols-4 gap-2">
+                {CURATED_VIDEOS_360.map((vid, idx) => {
+                  const active = idx === activeIdx;
+                  return (
+                    <button
+                      key={vid.id}
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border text-xs font-semibold transition-colors ${
+                        active
+                          ? 'border-[#E85C90] bg-[#E85C90]/20 text-white'
+                          : 'border-white/10 bg-white/[0.03] text-[#A7A3B2] hover:border-white/25 hover:text-white'
+                      }`}
+                    >
+                      <Play size={11} className={active ? 'text-[#F596BA]' : ''} />
+                      0{idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          {/* Right: Editorial Copy & Specs */}
+          {/* Right 7 Cols — Fresh 360° Narrative & Specs */}
           <div className="min-w-0 lg:col-span-7">
-            <Reveal>
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#B695F5]">
-                <Aperture size={14} className="text-[#E85C90]" />
-                02 · 360° Videobooth Cinema
-              </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B695F5]">
+              {HOME1_COPY.videoEyebrow}
+            </p>
+            <h2 className="mt-2 text-[clamp(1.65rem,4.5vw,2.85rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-white text-balance">
+              {HOME1_COPY.videoHeading}
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D1CDD9] sm:text-base">
+              {HOME1_COPY.videoSub}
+            </p>
 
-              <h2 className="mt-3 text-[clamp(1.75rem,4.8vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.025em] text-white text-balance">
-                Video Slow-Mo.{' '}
-                <span className="bg-gradient-to-r from-[#F596BA] to-[#B695F5] bg-clip-text text-transparent">
-                  Musik Custom.
-                </span>{' '}
-                Langsung Share.
-              </h2>
+            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+              {HOME1_COPY.videoBullets.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-[#181520] p-4 text-sm text-white/90"
+                >
+                  <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#E85C90]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#A7A3B2] sm:text-base">
-                Tingkatkan level acara Anda dengan video slow-motion 360 derajat ala red carpet. Hasil video langsung siap diunduh tamu via QR Code tepat setelah turun dari panggung.
-              </p>
-
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                {VIDEOBOOTH_FEATURES.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-[#181820] p-4 transition-colors duration-200 hover:border-[#E85C90]/40"
-                  >
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E85C90]/15 text-[#F596BA]">
-                      <Check size={14} strokeWidth={2.5} />
-                    </span>
-                    <span className="text-xs font-medium leading-snug text-[#ECE9F2] sm:text-sm">
-                      {item}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <HomeBookingTrigger
+                initialService="360 Videobooth"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#5D2E8E] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E85C90] sm:w-auto"
+              >
+                Tanya Paket Videobooth 360°
+                <ArrowUpRight size={16} />
+              </HomeBookingTrigger>
+              <a
+                href="#harga"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-[#D1CDD9] transition-colors hover:border-[#F596BA] hover:text-white sm:w-auto"
+              >
+                Mulai Rp 1.250.000 / 2 Jam
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,310 +1,229 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Aperture, ArrowUpRight, Camera, Check, Plus, ShieldCheck, Sparkles } from 'lucide-react';
-import PromoDate from '@/components/komukuna-event/PromoDate';
-import SpotlightCard from '@/components/home-shared/motion/SpotlightCard';
-import Magnetic from '@/components/home-shared/motion/Magnetic';
+import { ArrowUpRight, Check, ChevronDown, Sparkles } from 'lucide-react';
+import HomeBookingTrigger from '@/components/home-shared/HomeBookingTrigger';
 import {
-  PHONE_DISPLAY,
+  formatRupiah,
+  HOME1_COPY,
   PHOTOBOOTH_TIERS,
   PRICING_ADDONS,
   UNLIMITED_TERMS,
   VIDEOBOOTH_TIERS,
-  buildWhatsAppUrl,
-  formatRupiah,
   type PricingTierData,
 } from '@/lib/homepage-data';
 
 export default function Home1Pricing() {
-  const [activeTab, setActiveTab] = useState<'photobooth' | 'videobooth'>('photobooth');
-  const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
+  const [service, setService] = useState<'photobooth' | 'videobooth'>('photobooth');
+  const [includeFrame, setIncludeFrame] = useState(false);
+  const [termsOpen, setTermsOpen] = useState(false);
 
-  const tiers = activeTab === 'photobooth' ? PHOTOBOOTH_TIERS : VIDEOBOOTH_TIERS;
-
-  const toggleAddOn = (id: string) => {
-    setSelectedAddOns((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  };
-
-  const addOnTotal = PRICING_ADDONS.filter((a) => selectedAddOns.includes(a.id)).reduce(
-    (sum, item) => sum + (item.priceNum ?? 0),
-    0,
-  );
-  const chosenAddOnLabels = PRICING_ADDONS.filter((a) => selectedAddOns.includes(a.id)).map(
-    (a) => `${a.title} (${a.priceLabel})`,
-  );
-
-  const buildTierWa = (tier: PricingTierData) => {
-    const serviceName = activeTab === 'photobooth' ? 'Photobooth' : 'Video 360';
-    const addOnText = chosenAddOnLabels.length
-      ? `\nAdd-on dipilih: ${chosenAddOnLabels.join(', ')}`
-      : '';
-    return buildWhatsAppUrl(
-      `Halo Komukuna, saya mau booking paket *${tier.name} ${serviceName}* (${tier.price}).${addOnText}`,
-    );
-  };
+  const tiers: PricingTierData[] = service === 'photobooth' ? PHOTOBOOTH_TIERS : VIDEOBOOTH_TIERS;
+  const frameExtra = service === 'photobooth' && includeFrame ? 200000 : 0;
 
   return (
-    <section id="pricing" className="home1-section-defer bg-[#0F0F0F] py-16 sm:py-28">
+    <section id="harga" className="border-t border-white/10 bg-[#131119] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
-            05 · Pricelist Spesial
-          </p>
-          <h2 className="mt-3 text-[clamp(1.75rem,4.8vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.025em] text-white text-balance">
-            Investasi <span className="text-[#E85C90]">Kenangan</span> Tanpa Kuota.
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#A7A3B2] sm:text-base">
-            Paket unlimited transparan dan bersahabat. Pilih layanan utama lalu tambahkan add-on bila diperlukan.
-          </p>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
+              {HOME1_COPY.pricingEyebrow}
+            </p>
+            <h2 className="mt-2 text-[clamp(1.65rem,4.5vw,2.85rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-white">
+              {HOME1_COPY.pricingHeading}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#A7A3B2] sm:text-base">
+              {HOME1_COPY.pricingSub}
+            </p>
+          </div>
 
-          {/* Responsive Segmented Switch — Never overflows on 320-375px phones */}
-          <div
-            role="tablist"
-            aria-label="Pilih layanan pricelist"
-            className="mx-auto mt-7 grid w-full max-w-sm grid-cols-2 rounded-full border border-white/15 bg-[#16161C] p-1 sm:inline-flex sm:w-auto sm:max-w-none"
-          >
-            {(
-              [
-                ['photobooth', 'Photobooth', Camera],
-                ['videobooth', 'Video 360°', Aperture],
-              ] as const
-            ).map(([key, label, Icon]) => {
-              const active = activeTab === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveTab(key)}
-                  className={`relative inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:px-6 sm:text-sm ${
-                    active ? 'text-white' : 'text-[#A7A3B2] hover:text-white'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="home1-pricing-pill"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className={`absolute inset-0 rounded-full ${
-                        key === 'photobooth' ? 'bg-[#E85C90]' : 'bg-[#5D2E8E]'
-                      }`}
-                    />
-                  )}
-                  <Icon size={15} className="relative z-10 shrink-0" />
-                  <span className="relative z-10 truncate">{label}</span>
-                </button>
-              );
-            })}
+          {/* Mobile Full-Width 2-Col Switcher */}
+          <div className="grid w-full grid-cols-2 rounded-2xl border border-white/12 bg-[#1B1824] p-1 sm:inline-grid sm:w-auto sm:rounded-full">
+            <button
+              type="button"
+              onClick={() => setService('photobooth')}
+              className={`min-h-11 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:rounded-full sm:px-6 sm:text-sm ${
+                service === 'photobooth'
+                  ? 'bg-[#E85C90] text-white shadow-md'
+                  : 'text-[#A7A3B2] hover:text-white'
+              }`}
+            >
+              Photobooth DSLR
+            </button>
+            <button
+              type="button"
+              onClick={() => setService('videobooth')}
+              className={`min-h-11 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:rounded-full sm:px-6 sm:text-sm ${
+                service === 'videobooth'
+                  ? 'bg-[#5D2E8E] text-white shadow-md'
+                  : 'text-[#A7A3B2] hover:text-white'
+              }`}
+            >
+              Videobooth 360°
+            </button>
           </div>
         </div>
 
-        {/* Tier Cards */}
-        <div className="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
+        {/* Interactive Frame Add-on Toggle for Photobooth */}
+        {service === 'photobooth' && (
+          <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-white/10 bg-[#181520] p-4 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-white">
+                Tambahkan Premium Photo Frame (+ Rp 200.000)
+              </p>
+              <p className="mt-0.5 text-xs text-[#A7A3B2]">
+                Bingkai pajangan eksklusif agar foto tamu langsung siap ditaruh di meja rumah.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={includeFrame}
+              onClick={() => setIncludeFrame((v) => !v)}
+              className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition-colors ${
+                includeFrame
+                  ? 'border-[#E85C90] bg-[#E85C90]/20 text-white'
+                  : 'border-white/15 bg-white/[0.03] text-[#D1CDD9] hover:border-white/30'
+              }`}
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${includeFrame ? 'bg-[#E85C90]' : 'bg-white/30'}`}
+              />
+              {includeFrame ? 'Frame Ditambahkan' : 'Simulasikan +Frame'}
+            </button>
+          </div>
+        )}
+
+        {/* Pricing Cards */}
+        <div className="mt-8 grid gap-5 lg:grid-cols-2">
           {tiers.map((tier) => {
-            const estimatedTotal = tier.priceNum + addOnTotal;
-            const innerCard = (
-              <SpotlightCard
-                spotlightColor={
-                  tier.isPopular ? 'rgba(232, 92, 144, 0.16)' : 'rgba(93, 46, 142, 0.16)'
-                }
-                className={`flex h-full flex-col rounded-[1.75rem] p-6 sm:p-8 ${
-                  tier.isPopular ? 'bg-[#181622]' : 'border border-white/10 bg-[#16161C]'
+            const totalPrice = tier.priceNum + frameExtra;
+            return (
+              <div
+                key={tier.id}
+                className={`flex flex-col justify-between rounded-3xl border p-6 sm:p-8 ${
+                  tier.isPopular
+                    ? 'border-[#E85C90]/60 bg-gradient-to-b from-[#1E1629] to-[#15131C] shadow-[0_18px_50px_rgba(93,46,142,0.2)]'
+                    : 'border-white/10 bg-[#16141C]'
                 }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`text-xs font-bold uppercase tracking-[0.14em] ${
-                      tier.isPopular ? 'text-[#F596BA]' : 'text-[#A7A3B2]'
-                    }`}
-                  >
-                    {tier.name} · {tier.duration}
-                  </span>
-                  {tier.isPopular && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#E85C90] to-[#5D2E8E] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
-                      <Sparkles size={11} /> Best Seller
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#B695F5]">
+                      Paket {tier.name} · {tier.duration}
                     </span>
-                  )}
-                </div>
+                    {tier.isPopular && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E85C90] px-3 py-1 text-[11px] font-bold text-white">
+                        <Sparkles size={12} />
+                        Paling Banyak Dipilih
+                      </span>
+                    )}
+                  </div>
 
-                <div className="mt-5">
-                  {tier.originalPrice && (
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className="mt-4 flex flex-wrap items-baseline gap-2.5">
+                    <p className="text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
+                      {formatRupiah(totalPrice)}
+                    </p>
+                    {tier.originalPrice && (
                       <span className="text-sm text-[#A7A3B2] line-through tabular-nums">
                         {tier.originalPrice}
                       </span>
-                      <span className="rounded-full border border-[#E85C90]/40 bg-[#E85C90]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#F596BA]">
-                        {tier.savings}
-                      </span>
-                    </div>
-                  )}
-                  <p className="mt-1 text-3xl font-extrabold tracking-tight text-white tabular-nums sm:text-4xl">
-                    {tier.price}
-                  </p>
-                  {addOnTotal > 0 && (
-                    <p className="mt-1.5 text-xs font-semibold text-[#F596BA] tabular-nums">
-                      Estimasi + Add-On: {formatRupiah(estimatedTotal)}
+                    )}
+                  </div>
+
+                  {tier.savings && (
+                    <p className="mt-1.5 text-xs font-semibold text-[#F596BA]">
+                      {tier.savings}
+                      {frameExtra > 0 ? ' · Termasuk Premium Frame' : ''}
                     </p>
                   )}
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#A7A3B2]">{tier.description}</p>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[#D1CDD9]">{tier.description}</p>
+
+                  <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+                    {tier.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 text-sm text-white/90">
+                        <Check size={16} className="mt-0.5 shrink-0 text-[#E85C90]" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {tier.suitableFor.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-[#A7A3B2]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-
-                <div className="my-5 h-px bg-white/10" />
-
-                <ul className="flex-1 space-y-2.5">
-                  {tier.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5 text-sm text-[#E8E4F0]">
-                      <Check
-                        size={15}
-                        className={`mt-0.5 shrink-0 ${
-                          tier.isPopular ? 'text-[#E85C90]' : 'text-[#B695F5]'
-                        }`}
-                      />
-                      <span className="leading-snug">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
 
                 <div className="mt-7">
-                  <Magnetic className="w-full">
-                    <a
-                      href={buildTierWa(tier)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="BOOK"
-                      className={`flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
-                        tier.isPopular
-                          ? 'bg-[#E85C90] text-white hover:bg-[#d64a7e]'
-                          : 'border border-white/20 bg-white/[0.04] text-white hover:border-[#E85C90] hover:bg-white/[0.08]'
-                      }`}
-                    >
-                      {tier.cta}
-                      <ArrowUpRight size={16} />
-                    </a>
-                  </Magnetic>
-
-                  <p className="mt-3.5 text-center text-xs text-[#A7A3B2]">
-                    Promo berakhir <span className="font-semibold text-[#F596BA]"><PromoDate /></span>
-                  </p>
+                  <HomeBookingTrigger
+                    initialService={service === 'photobooth' ? 'Photobooth' : '360 Videobooth'}
+                    initialPackage={`${tier.name}${frameExtra > 0 ? ' + Premium Frame' : ''}`}
+                    className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
+                      tier.isPopular
+                        ? 'bg-[#E85C90] text-white hover:bg-[#d64a7e]'
+                        : 'border border-white/20 bg-white/[0.05] text-white hover:border-[#F596BA] hover:bg-white/[0.1]'
+                    }`}
+                  >
+                    {tier.cta}
+                    <ArrowUpRight size={16} />
+                  </HomeBookingTrigger>
                 </div>
-              </SpotlightCard>
-            );
-
-            return tier.isPopular ? (
-              <div key={tier.id} className="home1-beam-ring rounded-[1.85rem]">
-                <div className="relative z-10 h-full">{innerCard}</div>
               </div>
-            ) : (
-              <div key={tier.id}>{innerCard}</div>
             );
           })}
         </div>
 
-        {/* Interactive Add-On Selector */}
-        <div className="mx-auto mt-12 max-w-4xl">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F596BA]">
-                Add-On Favorit Customer
-              </p>
-              <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
-                Pilih Tambahan untuk Hitung Estimasi
-              </h3>
+        {/* Add-ons Strip */}
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {PRICING_ADDONS.map((addon) => (
+            <div
+              key={addon.id}
+              className="rounded-2xl border border-white/10 bg-[#16141C] p-5"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-sm font-bold text-white">{addon.title}</h3>
+                <span className="shrink-0 text-xs font-bold text-[#F596BA] tabular-nums">
+                  {addon.priceLabel}
+                </span>
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[#A7A3B2]">{addon.description}</p>
             </div>
-            {selectedAddOns.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setSelectedAddOns([])}
-                className="self-start text-xs font-semibold text-[#F596BA] underline sm:self-auto"
-              >
-                Reset add-on ({selectedAddOns.length})
-              </button>
-            )}
-          </div>
-
-          <div className="mt-5 grid gap-3.5 md:grid-cols-3">
-            {PRICING_ADDONS.map((addon) => {
-              const selected = selectedAddOns.includes(addon.id);
-              return (
-                <button
-                  key={addon.id}
-                  type="button"
-                  onClick={() => toggleAddOn(addon.id)}
-                  aria-pressed={selected}
-                  className={`flex flex-col justify-between rounded-2xl border p-5 text-left transition-colors duration-200 ${
-                    selected
-                      ? 'border-[#E85C90] bg-[#E85C90]/12'
-                      : 'border-white/10 bg-[#16161C] hover:border-[#E85C90]/40'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-white">{addon.title}</span>
-                      <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
-                          selected
-                            ? 'border-[#E85C90] bg-[#E85C90] text-white'
-                            : 'border-white/20 text-[#A7A3B2]'
-                        }`}
-                      >
-                        {selected ? <Check size={13} /> : <Plus size={13} />}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-sm font-bold text-[#F596BA] tabular-nums">
-                      {addon.priceLabel}
-                    </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#A7A3B2]">{addon.description}</p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          ))}
         </div>
 
-        {/* Unlimited Guarantee */}
-        {activeTab === 'photobooth' && (
-          <div className="mx-auto mt-8 max-w-4xl rounded-3xl border border-white/10 bg-[#16161C] p-5 sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={18} className="shrink-0 text-[#E85C90]" />
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white sm:text-sm">
-                  Sistem Foto &amp; Garansi 100% True Unlimited
-                </h3>
-              </div>
-              <span className="text-xs font-medium text-[#A7A3B2]">Tanpa Biaya Tersembunyi</span>
-            </div>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <div className="space-y-2.5">
-                {UNLIMITED_TERMS.sessionRules.map((rule) => (
-                  <p key={rule.title} className="text-xs leading-relaxed text-[#D1CDD9]">
-                    <strong className="text-white">{rule.title}:</strong> {rule.detail}
-                  </p>
-                ))}
-              </div>
-              <div className="space-y-2.5">
-                {UNLIMITED_TERMS.outputRules.map((rule) => (
-                  <p key={rule.title} className="text-xs leading-relaxed text-[#D1CDD9]">
-                    <strong className="text-white">{rule.title}:</strong> {rule.detail}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        <div className="mt-9 text-center">
-          <a
-            href={buildWhatsAppUrl('Halo Komukuna, saya ingin konsultasi paket custom untuk event saya.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-2.5 text-xs font-semibold text-[#E2DFEA] transition-colors hover:border-[#E85C90] hover:text-white"
+        {/* Unlimited Terms Accordion */}
+        <div className="mt-6 rounded-2xl border border-white/10 bg-[#16141C]">
+          <button
+            type="button"
+            onClick={() => setTermsOpen((v) => !v)}
+            aria-expanded={termsOpen}
+            className="flex min-h-12 w-full items-center justify-between gap-3 px-5 py-3.5 text-left text-sm font-semibold text-white"
           >
-            Butuh Paket Custom? Hubungi {PHONE_DISPLAY}
-            <ArrowUpRight size={14} />
-          </a>
+            <span>Lihat aturan sesi Unlimited &amp; sistem cetak</span>
+            <ChevronDown
+              size={18}
+              className={`shrink-0 text-[#F596BA] transition-transform duration-200 ${
+                termsOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+          {termsOpen && (
+            <div className="grid gap-4 border-t border-white/10 p-5 sm:grid-cols-2">
+              {[...UNLIMITED_TERMS.sessionRules, ...UNLIMITED_TERMS.outputRules].map((rule) => (
+                <div key={rule.title}>
+                  <p className="text-xs font-bold text-[#F596BA]">{rule.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#D1CDD9]">{rule.detail}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

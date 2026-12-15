@@ -1,157 +1,131 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence, type PanInfo } from 'framer-motion';
-import { ArrowRight, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, Sparkles } from 'lucide-react';
 import Image from '@/components/OptimizedImage';
 import Magnetic from '@/components/home-shared/motion/Magnetic';
-import NumberTicker from '@/components/home-shared/motion/NumberTicker';
 import HomeBookingTrigger from '@/components/home-shared/HomeBookingTrigger';
-import { CURATED_HERO_POLAROIDS, HERO_COPY, TRUST_STATS } from '@/lib/homepage-data';
+import { HOME2_COPY, HOME2_LOOKBOOK_CARDS } from '@/lib/homepage-data';
 
 export default function Home2Hero() {
-  const [deck, setDeck] = useState([...CURATED_HERO_POLAROIDS]);
-
-  const cycleNext = () => {
-    setDeck((prev) => {
-      const [first, ...rest] = prev;
-      return [...rest, first];
-    });
-  };
-
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (Math.abs(info.offset.x) > 70 || Math.abs(info.velocity.x) > 350) {
-      cycleNext();
-    }
-  };
+  const [hoveredIdx, setHoveredIdx] = useState<number>(0);
 
   return (
-    <section className="relative overflow-x-clip bg-[#FAF9FC] pt-8 pb-14 sm:pt-14 sm:pb-24">
+    <section className="home2-dot-bg relative overflow-x-clip bg-[#FAF9FC] pt-10 pb-14 sm:pt-16 sm:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left 7 Columns — Clean Executive Typography */}
-          <div className="min-w-0 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5DFEE] bg-white px-3.5 py-1.5 text-[11px] font-semibold text-[#B83267] leading-snug shadow-sm sm:text-xs">
-              <Sparkles size={13} className="shrink-0 text-[#E85C90]" />
-              <span>{HERO_COPY.eyebrow}</span>
-            </div>
-
-            <h1 className="mt-5 text-[clamp(2rem,7vw,4.25rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#14121A] text-balance">
-              Tamu pulang membawa{' '}
-              <span className="bg-gradient-to-r from-[#E85C90] to-[#5D2E8E] bg-clip-text text-transparent">
-                kenangan manis
-              </span>{' '}
-              yang bisa disentuh.
-            </h1>
-
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5B5568] sm:mt-5 sm:text-base">
-              {HERO_COPY.subheadline}
-            </p>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <Magnetic strength={0.18} className="w-full sm:w-auto">
-                <HomeBookingTrigger className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#E85C90] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(232,92,144,0.28)] transition-colors duration-200 hover:bg-[#5D2E8E] active:scale-[0.98]">
-                  {HERO_COPY.primaryCta}
-                  <ArrowRight size={16} />
-                </HomeBookingTrigger>
-              </Magnetic>
-
-              <a
-                href="#portofolio"
-                data-cursor="LOOKBOOK"
-                className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#5D2E8E]/30 bg-white px-7 py-3.5 text-sm font-semibold text-[#14121A] transition-colors duration-200 hover:border-[#E85C90] hover:text-[#B83267]"
-              >
-                {HERO_COPY.secondaryCta}
-              </a>
-            </div>
-
-            {/* Clean Mobile-Safe 3-Column Stats */}
-            <div className="mt-10 grid grid-cols-3 gap-3 border-t border-[#E5DFEE] pt-5 sm:mt-12 sm:gap-8 sm:pt-6">
-              {TRUST_STATS.map((stat) => (
-                <div key={stat.id} className="min-w-0">
-                  <p className="text-2xl font-extrabold tracking-tight text-[#14121A] sm:text-4xl">
-                    <NumberTicker value={stat.value} suffix={stat.suffix} />
-                  </p>
-                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#B83267] leading-tight sm:text-xs sm:tracking-[0.1em]">
-                    {stat.label}
-                  </p>
-                  <p className="mt-0.5 hidden text-xs text-[#5B5568] sm:block">{stat.detail}</p>
-                </div>
-              ))}
-            </div>
+        {/* Centered Editorial Magazine Header */}
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5DFEE] bg-white px-3.5 py-1.5 text-[11px] font-semibold text-[#B83267] shadow-sm sm:text-xs">
+            <Sparkles size={13} className="shrink-0 text-[#E85C90]" />
+            <span>{HOME2_COPY.eyebrow}</span>
           </div>
 
-          {/* Right 5 Columns — Curated Draggable Polaroid Deck */}
-          <div className="min-w-0 lg:col-span-5">
-            <div className="relative mx-auto flex flex-col items-center px-2">
-              <div className="relative h-[375px] w-full max-w-[295px] sm:h-[445px] sm:max-w-[350px]">
-                <AnimatePresence initial={false}>
-                  {deck.slice(0, 3).map((card, index) => {
-                    const isTop = index === 0;
-                    return (
-                      <motion.div
-                        key={card.id}
-                        style={{ zIndex: 30 - index }}
-                        initial={{ scale: 0.94, opacity: 0.7 }}
-                        animate={{
-                          scale: 1 - index * 0.04,
-                          y: index * 10,
-                          rotate: card.rotate,
-                          opacity: 1,
-                        }}
-                        exit={{ x: 200, opacity: 0, rotate: 10 }}
-                        transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-                        drag={isTop ? 'x' : false}
-                        dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={0.7}
-                        onDragEnd={isTop ? handleDragEnd : undefined}
-                        whileDrag={{ scale: 1.02, cursor: 'grabbing' }}
-                        data-cursor={isTop ? 'DRAG' : undefined}
-                        className={`home2-polaroid-shadow absolute inset-0 rounded-2xl border border-[#E5DFEE] bg-white p-3 pb-4 sm:p-3.5 sm:pb-5 ${
-                          isTop ? 'cursor-grab touch-pan-y' : 'pointer-events-none'
-                        }`}
-                      >
-                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F3EFF7]">
-                          <Image
-                            src={card.src}
-                            alt={card.caption}
-                            fill
-                            priority={card.id === 'p-pambudi'}
-                            sizes="(max-width: 639px) 280px, 330px"
-                            quality={72}
-                            draggable={false}
-                            className="pointer-events-none select-none object-cover"
-                          />
-                        </div>
-                        <div className="mt-3 flex items-end justify-between gap-2 px-0.5">
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-bold text-[#14121A] sm:text-base">
-                              {card.caption}
-                            </p>
-                            <p className="truncate text-[11px] text-[#5B5568]">{card.meta}</p>
-                          </div>
-                          <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.12em] text-[#5D2E8E] tabular-nums">
-                            0{CURATED_HERO_POLAROIDS.findIndex((c) => c.id === card.id) + 1}/04
-                          </span>
-                        </div>
-                      </motion.div>
-                    );
-                  })}
-                </AnimatePresence>
-              </div>
+          <h1 className="mt-5 text-[clamp(2rem,6.6vw,4.15rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#14121A] text-balance">
+            {HOME2_COPY.headlineStart}{' '}
+            <span className="bg-gradient-to-r from-[#E85C90] to-[#5D2E8E] bg-clip-text text-transparent">
+              {HOME2_COPY.headlineAccent}
+            </span>
+          </h1>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-                <span className="text-xs text-[#5B5568]">Geser kartu foto atau</span>
-                <button
-                  type="button"
-                  onClick={cycleNext}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#E5DFEE] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#5D2E8E] shadow-sm transition-colors hover:border-[#E85C90] hover:text-[#B83267]"
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#5B5568] sm:mt-5 sm:text-base lg:text-lg">
+            {HOME2_COPY.subheadline}
+          </p>
+
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Magnetic strength={0.14} className="w-full sm:w-auto">
+              <HomeBookingTrigger className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#E85C90] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_28px_rgba(232,92,144,0.26)] transition-colors hover:bg-[#5D2E8E] active:scale-[0.98] sm:w-auto">
+                {HOME2_COPY.primaryCta}
+                <ArrowRight size={16} />
+              </HomeBookingTrigger>
+            </Magnetic>
+
+            <a
+              href="#harga"
+              data-cursor="PRICELIST"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#D8CFE6] bg-white px-7 py-3.5 text-sm font-semibold text-[#14121A] transition-colors hover:border-[#5D2E8E] hover:text-[#5D2E8E] sm:w-auto"
+            >
+              {HOME2_COPY.secondaryCta}
+              <ArrowDownRight size={16} />
+            </a>
+          </div>
+
+          <p className="mt-6 text-xs font-medium text-[#5B5568] sm:text-sm">
+            {HOME2_COPY.inlineProof}
+          </p>
+        </div>
+
+        {/* Interactive 4-Card Lookbook Strip — 2x2 on Mobile, Hover-Expand Accordion on Desktop */}
+        <div className="mt-10 sm:mt-14">
+          {/* Mobile & Tablet Clean 2x2 Editorial Grid */}
+          <div className="grid grid-cols-2 gap-3 lg:hidden">
+            {HOME2_LOOKBOOK_CARDS.map((card, idx) => (
+              <a
+                key={card.id}
+                href="#galeri"
+                className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#E5DFEE] bg-white shadow-sm"
+              >
+                <Image
+                  src={card.src}
+                  alt={card.title}
+                  fill
+                  priority={idx < 2}
+                  sizes="(max-width: 639px) 46vw, 44vw"
+                  quality={72}
+                  className="object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14121A]/90 via-[#14121A]/35 to-transparent p-3 pt-10">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#F596BA]">
+                    {card.category}
+                  </p>
+                  <p className="mt-0.5 truncate text-xs font-bold text-white sm:text-sm">
+                    {card.title}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          {/* Desktop Interactive Hover-Expand 4-Panel Lookbook */}
+          <div className="hidden h-[430px] gap-3 lg:flex">
+            {HOME2_LOOKBOOK_CARDS.map((card, idx) => {
+              const expanded = hoveredIdx === idx;
+              return (
+                <a
+                  key={card.id}
+                  href="#galeri"
+                  onMouseEnter={() => setHoveredIdx(idx)}
+                  onFocus={() => setHoveredIdx(idx)}
+                  data-cursor="LOOKBOOK"
+                  style={{ flexGrow: expanded ? 2.1 : 1 }}
+                  className="group relative flex-1 basis-0 overflow-hidden rounded-3xl border border-[#E5DFEE] bg-white shadow-[0_14px_40px_rgba(20,18,26,0.08)] transition-[flex-grow] duration-500 ease-out"
                 >
-                  <RefreshCw size={12} />
-                  Foto Berikutnya
-                </button>
-              </div>
-            </div>
+                  <Image
+                    src={card.src}
+                    alt={card.title}
+                    fill
+                    priority={idx < 2}
+                    sizes="(max-width: 1280px) 32vw, 420px"
+                    quality={75}
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14121A]/85 via-[#14121A]/15 to-transparent" />
+
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#5D2E8E]">
+                      {card.category}
+                    </span>
+                    <p className="mt-2.5 text-lg font-extrabold text-white">{card.title}</p>
+                    <p
+                      className={`mt-1 text-xs text-white/85 transition-opacity duration-300 ${
+                        expanded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    >
+                      {card.detail}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
