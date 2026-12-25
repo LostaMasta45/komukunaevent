@@ -2,7 +2,7 @@ export type BoothKind = 'photobooth' | 'videobooth';
 
 export const ALBUM_URLS: Record<BoothKind, string> = {
   photobooth: 'https://fotoshare.co/e/enTfE71XFLgu9Rjxj83XC',
-  videobooth: '',
+  videobooth: 'https://fotoshare.co/e/deW49nDKCOCDRXYJFjSXj',
 };
 
 export function getAlbumEmbedUrl(kind: BoothKind): string {
