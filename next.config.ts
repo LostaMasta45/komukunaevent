@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { deviceSizes, imageSizes } from './lib/image-config';
 
 const nextConfig: NextConfig = {
+  // Enable standalone server output for Docker/VPS deploys without changing Netlify builds.
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   // Keep an existing production server intact while measuring an audit build.
   distDir: process.env.NEXT_DIST_DIR || '.next',
   // Compression for better performance

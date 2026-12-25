@@ -1,0 +1,52 @@
+name: komukuna
+
+services:
+  komukuna-app:
+    container_name: komukuna-app
+    image: ${KOMUKUNA_IMAGE:-ghcr.io/lostamasta45/komukunaevent}:${KOMUKUNA_IMAGE_TAG:-production}
+    env_file:
+      - /opt/komukuna/shared/.env.production
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=320"
+      MALLOC_ARENA_MAX: "2"
+      SHARP_CONCURRENCY: "1"
+    expose:
+      - "3000"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+      - /app/.next/cache:rw,noexec,nosuid,size=256m,uid=1000,gid=1000
+      - /app/.next/server/route-cache:rw,noexec,nosuid,size=64m,uid=1000,gid=1000
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 768m
+    cpus: "0.75"
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    stop_grace_period: 20s
+    networks:
+      - web-proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  web-proxy:
+    name: web-proxy
+    external: true
