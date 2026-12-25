@@ -16,11 +16,11 @@ function MemoryMark() {
   return (
     <div className={styles.memoryMark} aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/semeru-reptil/chameleon.png" alt="" className={styles.mascotLeft} />
+      <img src="/semeru-reptil/chameleon.webp" alt="" width={322} height={360} loading="lazy" decoding="async" className={styles.mascotLeft} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/semeru-reptil/gecko.png" alt="" className={styles.mascotCenter} />
+      <img src="/semeru-reptil/gecko.webp" alt="" width={280} height={360} loading="lazy" decoding="async" className={styles.mascotCenter} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/semeru-reptil/dragon.png" alt="" className={styles.mascotRight} />
+      <img src="/semeru-reptil/dragon.webp" alt="" width={344} height={360} loading="lazy" decoding="async" className={styles.mascotRight} />
     </div>
   );
 }

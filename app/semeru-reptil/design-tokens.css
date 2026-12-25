@@ -38,6 +38,7 @@
   --color-shadow: rgba(12, 38, 23, 0.08);
   --shadow-card: 0 12px 32px var(--color-shadow);
   --font-display: var(--font-semeru-display), 'Trebuchet MS', system-ui, sans-serif;
+  --font-cta: var(--font-semeru-cta), var(--font-semeru-display), system-ui, sans-serif;
   --font-ui: var(--font-semeru-ui), system-ui, sans-serif;
 }
 

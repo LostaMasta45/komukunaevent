@@ -70,7 +70,7 @@ export const SEMERU_REPTIL_EVENT = {
       species: 'Veiled Chameleon',
       tag: 'SI AHLI KAMUFLASE',
       blurb: 'Bisa mengubah nuansa warna kulit sesuai mood & cahaya, dengan ekor melingkar ikonik.',
-      image: '/semeru-reptil/chameleon.png',
+      image: '/semeru-reptil/chameleon.webp',
       accent: '#16A34A',
     },
     {
@@ -79,7 +79,7 @@ export const SEMERU_REPTIL_EVENT = {
       species: 'Eublepharis macularius',
       tag: 'RAMAH & BERSAHABAT',
       blurb: 'Corak tutul kuning cerah yang menggemaskan, tenang di tangan, dan favorit untuk berfoto.',
-      image: '/semeru-reptil/gecko.png',
+      image: '/semeru-reptil/gecko.webp',
       accent: '#EAB308',
     },
     {
@@ -88,7 +88,7 @@ export const SEMERU_REPTIL_EVENT = {
       species: 'Lampropeltis triangulum',
       tag: 'CORAK EKSOTIS',
       blurb: 'Pola cincin merah-hitam-putih mengilap yang memukau—jinak, tidak berbisa, dan fotogenik.',
-      image: '/semeru-reptil/snake.png',
+      image: '/semeru-reptil/snake.webp',
       accent: '#DC2626',
     },
     {
@@ -97,7 +97,7 @@ export const SEMERU_REPTIL_EVENT = {
       species: 'Pogona vitticeps',
       tag: 'NAGA MINI JINAK',
       blurb: 'Kadal berjanggut keemasan dari Australia yang suka berjemur dan sangat bersahabat dengan anak.',
-      image: '/semeru-reptil/dragon.png',
+      image: '/semeru-reptil/dragon.webp',
       accent: '#EA580C',
     },
     {
@@ -106,7 +106,7 @@ export const SEMERU_REPTIL_EVENT = {
       species: 'Python regius',
       tag: 'BINTANG SPOT FOTO',
       blurb: 'Ular sanca bola berpola karamel hangat yang tenang dan menjadi ikon foto bareng di acara.',
-      image: '/semeru-reptil/python.png',
+      image: '/semeru-reptil/python.webp',
       accent: '#B45309',
     },
   ] satisfies ReptileMascot[],

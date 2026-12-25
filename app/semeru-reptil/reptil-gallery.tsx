@@ -392,7 +392,6 @@ export default function ReptilGallery({
           <Link href="/" className={styles.brand} aria-label="Komukuna Event, beranda">
             <BrandLogo
               surface={darkMode ? 'dark' : 'light'}
-              priority
               className={styles.headerLogo}
               sizes="96px"
             />
@@ -411,48 +410,68 @@ export default function ReptilGallery({
 
         <main>
           <section id="beranda" className={styles.hero} aria-labelledby="event-title">
-            <div className={styles.heroCreaturesDesktop} aria-hidden="true">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/semeru-reptil/iguana.png"
-                alt=""
-                className={`${styles.heroPet} ${styles.heroPetTL}`}
-                decoding="async"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/semeru-reptil/albino-python.png"
-                alt=""
-                className={`${styles.heroPet} ${styles.heroPetTR}`}
-                decoding="async"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/semeru-reptil/tortoise.png"
-                alt=""
-                className={`${styles.heroPet} ${styles.heroPetBL}`}
-                decoding="async"
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/semeru-reptil/treefrog.png"
-                alt=""
-                className={`${styles.heroPet} ${styles.heroPetBR}`}
-                decoding="async"
-              />
-            </div>
+            {(!welcomeOpen || albumRevealing) && (
+              <div className={styles.heroCreaturesDesktop} aria-hidden="true">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/semeru-reptil/iguana.webp"
+                  alt=""
+                  width={341}
+                  height={360}
+                  loading="lazy"
+                  fetchPriority="low"
+                  className={`${styles.heroPet} ${styles.heroPetTL}`}
+                  decoding="async"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/semeru-reptil/albino-python.webp"
+                  alt=""
+                  width={360}
+                  height={329}
+                  loading="lazy"
+                  fetchPriority="low"
+                  className={`${styles.heroPet} ${styles.heroPetTR}`}
+                  decoding="async"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/semeru-reptil/tortoise.webp"
+                  alt=""
+                  width={360}
+                  height={295}
+                  loading="lazy"
+                  fetchPriority="low"
+                  className={`${styles.heroPet} ${styles.heroPetBL}`}
+                  decoding="async"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/semeru-reptil/treefrog.webp"
+                  alt=""
+                  width={358}
+                  height={360}
+                  loading="lazy"
+                  fetchPriority="low"
+                  className={`${styles.heroPet} ${styles.heroPetBR}`}
+                  decoding="async"
+                />
+              </div>
+            )}
 
             <div className={styles.heroContent}>
-              <div className={styles.heroCreaturesMobile} aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/semeru-reptil/iguana.png" alt="" decoding="async" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/semeru-reptil/tortoise.png" alt="" decoding="async" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/semeru-reptil/treefrog.png" alt="" decoding="async" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/semeru-reptil/albino-python.png" alt="" decoding="async" />
-              </div>
+              {(!welcomeOpen || albumRevealing) && (
+                <div className={styles.heroCreaturesMobile} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/semeru-reptil/iguana.webp" alt="" width={341} height={360} loading="lazy" decoding="async" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/semeru-reptil/tortoise.webp" alt="" width={360} height={295} loading="lazy" decoding="async" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/semeru-reptil/treefrog.webp" alt="" width={358} height={360} loading="lazy" decoding="async" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/semeru-reptil/albino-python.webp" alt="" width={360} height={329} loading="lazy" decoding="async" />
+                </div>
+              )}
 
               <div className={styles.eyebrow}>
                 <span />
@@ -627,17 +646,19 @@ export default function ReptilGallery({
                   activeBooth === 'videobooth' ? 'tab-videobooth' : 'tab-photobooth'
                 }
               >
-                <NativeAlbum
-                  booth={activeBooth}
-                  onCountChange={handleCountChange}
-                  onDownloadReady={handleDownloadReady}
-                  onInteractionChange={handleAlbumInteraction}
-                />
+                {(!welcomeOpen || albumRevealing) && (
+                  <NativeAlbum
+                    booth={activeBooth}
+                    onCountChange={handleCountChange}
+                    onDownloadReady={handleDownloadReady}
+                    onInteractionChange={handleAlbumInteraction}
+                  />
+                )}
               </div>
             </section>
 
             <aside className={styles.discoveryCard} aria-labelledby="discovery-title">
-              <PortfolioShowcase />
+              {(!welcomeOpen || albumRevealing) && <PortfolioShowcase />}
               <div className={styles.discoveryStory}>
                 <span className={styles.sectionEyebrow}>
                   DI BALIK SETIAP MOMEN · KOMUKUNA BOOTH
@@ -718,15 +739,19 @@ export default function ReptilGallery({
             </section>
 
             <div className={styles.closing}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/semeru-reptil/python.png"
-                alt=""
-                aria-hidden="true"
-                className={styles.closingMascot}
-                loading="lazy"
-                decoding="async"
-              />
+              {(!welcomeOpen || albumRevealing) && (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
+                  src="/semeru-reptil/python.webp"
+                  alt=""
+                  width={360}
+                  height={313}
+                  aria-hidden="true"
+                  className={styles.closingMascot}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <p>
                 Liburan seru bareng keluarga,
                 <br />

@@ -366,6 +366,17 @@ export default function ReptilWelcome({
   function openGate() {
     if (startedRef.current || revealingRef.current) return;
     startedRef.current = true;
+    // Warm-preload the 4 tiny Hero WebP reptiles (~123 KB total) during the 2s loading animation so Hero paints in 0ms!
+    for (const src of [
+      '/semeru-reptil/iguana.webp',
+      '/semeru-reptil/albino-python.webp',
+      '/semeru-reptil/tortoise.webp',
+      '/semeru-reptil/treefrog.webp',
+    ]) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    }
     setPhase('loading');
   }
 
@@ -437,15 +448,19 @@ export default function ReptilWelcome({
         <div className={styles.portalScene}>
           <div className={styles.portalFloat}>
             <div className={styles.portalStage}>
-              {/* Four 3D Reptile Guardians — continuous motion on separate layers so zero keyframe snap! */}
+              {/* Four 3D Reptile Guardians — tiny WebP with explicit dimensions & high priority for instant paint */}
               <div className={`${styles.petSlot} ${styles.petTL}`} ref={petTLRef} aria-hidden="true">
                 <div className={styles.petEnergy}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/semeru-reptil/chameleon.png"
+                    src="/semeru-reptil/chameleon.webp"
                     alt=""
-                    className={styles.petImg}
+                    width={322}
+                    height={360}
+                    loading="eager"
+                    fetchPriority="high"
                     decoding="async"
+                    className={styles.petImg}
                   />
                 </div>
               </div>
@@ -453,10 +468,14 @@ export default function ReptilWelcome({
                 <div className={styles.petEnergy}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/semeru-reptil/snake.png"
+                    src="/semeru-reptil/snake.webp"
                     alt=""
-                    className={styles.petImg}
+                    width={350}
+                    height={360}
+                    loading="eager"
+                    fetchPriority="high"
                     decoding="async"
+                    className={styles.petImg}
                   />
                 </div>
               </div>
@@ -464,10 +483,14 @@ export default function ReptilWelcome({
                 <div className={styles.petEnergy}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/semeru-reptil/gecko.png"
+                    src="/semeru-reptil/gecko.webp"
                     alt=""
-                    className={styles.petImg}
+                    width={280}
+                    height={360}
+                    loading="eager"
+                    fetchPriority="high"
                     decoding="async"
+                    className={styles.petImg}
                   />
                 </div>
               </div>
@@ -475,10 +498,14 @@ export default function ReptilWelcome({
                 <div className={styles.petEnergy}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/semeru-reptil/dragon.png"
+                    src="/semeru-reptil/dragon.webp"
                     alt=""
-                    className={styles.petImg}
+                    width={344}
+                    height={360}
+                    loading="eager"
+                    fetchPriority="high"
                     decoding="async"
+                    className={styles.petImg}
                   />
                 </div>
               </div>

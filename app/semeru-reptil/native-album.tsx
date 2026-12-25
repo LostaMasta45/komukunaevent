@@ -595,11 +595,11 @@ function ConnectedAlbum({
         <div className={styles.empty}>
           <div className={styles.emptyMascots} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/semeru-reptil/chameleon.png" alt="" className={styles.emptyMascotSide} />
+            <img src="/semeru-reptil/chameleon.webp" alt="" width={322} height={360} loading="lazy" decoding="async" className={styles.emptyMascotSide} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/semeru-reptil/gecko.png" alt="" className={styles.emptyMascotMain} />
+            <img src="/semeru-reptil/gecko.webp" alt="" width={280} height={360} loading="lazy" decoding="async" className={styles.emptyMascotMain} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/semeru-reptil/dragon.png" alt="" className={styles.emptyMascotSide} />
+            <img src="/semeru-reptil/dragon.webp" alt="" width={344} height={360} loading="lazy" decoding="async" className={styles.emptyMascotSide} />
           </div>
           <span className={styles.emptyEyebrow}>
             {isVideoBooth
@@ -969,11 +969,11 @@ export default function NativeAlbum(props: NativeAlbumProps) {
       <div className={styles.empty} role="status">
         <div className={styles.emptyMascots} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/semeru-reptil/snake.png" alt="" className={styles.emptyMascotSide} />
+          <img src="/semeru-reptil/snake.webp" alt="" width={350} height={360} loading="lazy" decoding="async" className={styles.emptyMascotSide} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/semeru-reptil/python.png" alt="" className={styles.emptyMascotMain} />
+          <img src="/semeru-reptil/python.webp" alt="" width={360} height={313} loading="lazy" decoding="async" className={styles.emptyMascotMain} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/semeru-reptil/chameleon.png" alt="" className={styles.emptyMascotSide} />
+          <img src="/semeru-reptil/chameleon.webp" alt="" width={322} height={360} loading="lazy" decoding="async" className={styles.emptyMascotSide} />
         </div>
         <span className={styles.emptyEyebrow}>
           {isVideo ? 'VIDEOBOOTH 360° · SEGERA HADIR' : 'PHOTOBOOTH · SEGERA HADIR'}
