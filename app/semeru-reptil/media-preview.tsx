@@ -9,10 +9,12 @@ export default function MediaPreview({
   media,
   label,
   onSize,
+  paused = false,
 }: {
   media: SessionMedia;
   label: string;
   onSize: (size: { id: string; ratio: number }) => void;
+  paused?: boolean;
 }) {
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -20,6 +22,15 @@ export default function MediaPreview({
   const videoRef = useRef<HTMLVideoElement>(null);
   const source = media.type === 'video' ? media.original : media.preview;
   const src = attempt ? `${source}${source.includes('?') ? '&' : '?'}_retry=${attempt}` : source;
+  const useCorsVideo = media.type === 'video' && source.includes('cdn-bz.fotoshare.co');
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || media.type !== 'video') return;
+    if (paused && !video.paused) {
+      video.pause();
+    }
+  }, [paused, media.type]);
 
   useEffect(() => {
     if (media.width && media.height) {
@@ -84,8 +95,9 @@ export default function MediaPreview({
           className={styles.previewMedia}
           data-ready={state === 'ready' || undefined}
           src={src}
+          crossOrigin={useCorsVideo ? 'anonymous' : undefined}
           controls
-          autoPlay
+          autoPlay={!paused}
           playsInline
           loop
           preload="auto"

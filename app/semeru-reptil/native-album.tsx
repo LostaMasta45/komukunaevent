@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import {
   ArrowUp,
+  Check,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -26,7 +27,7 @@ import {
   syncBoothAlbum,
 } from './album-client-store';
 import { SEMERU_REPTIL_EVENT } from './event-config';
-import { fetchMediaBlobDirect } from '@/lib/direct-download';
+import { fetchMediaBlobDirect, type DownloadByteProgress } from '@/lib/direct-download';
 import MediaPreview from './media-preview';
 import styles from './native-album.module.css';
 
@@ -85,7 +86,11 @@ function ConnectedAlbum({
   const [downloadProgress, setDownloadProgress] = useState<{ current: number; total: number } | null>(
     null,
   );
+  const [byteProgress, setByteProgress] = useState<DownloadByteProgress | null>(null);
+  const [downloadSaved, setDownloadSaved] = useState<'file' | 'session' | null>(null);
   const [downloadError, setDownloadError] = useState('');
+  const savedTimerRef = useRef<number | null>(null);
+  const cachedSingleRef = useRef<{ id: string; blob: Blob; filename: string } | null>(null);
 
   const closeRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -208,6 +213,9 @@ function ConnectedAlbum({
       if (highlightTimerRef.current !== null) {
         window.clearTimeout(highlightTimerRef.current);
       }
+      if (savedTimerRef.current !== null) {
+        window.clearTimeout(savedTimerRef.current);
+      }
       downloadController.current?.abort();
     };
   }, []);
@@ -243,6 +251,8 @@ function ConnectedAlbum({
     downloadController.current?.abort();
     setDownloading(null);
     setDownloadProgress(null);
+    setByteProgress(null);
+    setDownloadSaved(null);
     setDownloadError('');
     triggerRef.current =
       gridRef.current?.querySelector<HTMLButtonElement>(`[data-session-id="${photoId}"]`) ??
@@ -384,19 +394,49 @@ function ConnectedAlbum({
   async function downloadMedia(all = false) {
     if (!photo || !media || downloading) return;
 
+    if (savedTimerRef.current) {
+      window.clearTimeout(savedTimerRef.current);
+      savedTimerRef.current = null;
+    }
+    setDownloadSaved(null);
+    setDownloadError('');
+
+    // Instant re-save if the exact same single file was already downloaded in this session
+    if (!all && cachedSingleRef.current?.id === media.id) {
+      triggerBlobDownload(cachedSingleRef.current.blob, cachedSingleRef.current.filename);
+      setDownloadSaved('file');
+      savedTimerRef.current = window.setTimeout(() => setDownloadSaved(null), 2200);
+      onDownloadReady?.();
+      return;
+    }
+
     setDownloading(all ? 'session' : 'file');
     setDownloadProgress(null);
-    setDownloadError('');
+    setByteProgress(
+      all
+        ? null
+        : {
+            loaded: 0,
+            total: media.fileSize ?? photo.fileSize ?? 0,
+            percent: 0,
+          },
+    );
     const controller = new AbortController();
     downloadController.current = controller;
 
-    const fetchItemBlob = async (item: SessionMedia, index: number) => {
+    const fetchItemBlob = async (
+      item: SessionMedia,
+      index: number,
+      onItemProgress?: (progress: DownloadByteProgress) => void,
+    ) => {
       const fallbackExt = item.type === 'video' ? 'mp4' : item.type === 'gif' ? 'gif' : 'jpg';
       return fetchMediaBlobDirect({
         originalUrl: item.original,
         fallbackApiUrl: `/api/semeru-reptil/download?type=${booth}&id=${encodeURIComponent(photo.id)}&item=${encodeURIComponent(item.id)}`,
         fallbackBase: `Komukuna-SemeruReptil-${photo.id}-${index + 1}`,
         fallbackExt,
+        expectedSize: item.fileSize ?? photo.fileSize,
+        onProgress: onItemProgress,
         signal: controller.signal,
       });
     };
@@ -442,12 +482,21 @@ function ConnectedAlbum({
           );
         }
         if (!controller.signal.aborted) {
+          setDownloadSaved('session');
+          savedTimerRef.current = window.setTimeout(() => setDownloadSaved(null), 2200);
           onDownloadReady?.();
         }
       } else {
-        const result = await fetchItemBlob(media, mediaIndex);
+        const result = await fetchItemBlob(media, mediaIndex, (progress) => {
+          if (!controller.signal.aborted) {
+            setByteProgress(progress);
+          }
+        });
         if (controller.signal.aborted) return;
+        cachedSingleRef.current = { id: media.id, blob: result.blob, filename: result.filename };
         triggerBlobDownload(result.blob, result.filename);
+        setDownloadSaved('file');
+        savedTimerRef.current = window.setTimeout(() => setDownloadSaved(null), 2200);
         onDownloadReady?.();
       }
     } catch (err) {
@@ -460,6 +509,7 @@ function ConnectedAlbum({
       if (downloadController.current === controller) {
         setDownloading(null);
         setDownloadProgress(null);
+        setByteProgress(null);
       }
     }
   }
@@ -824,6 +874,7 @@ function ConnectedAlbum({
                 media={media}
                 label={`${media.label}, ${singleVideoMode ? 'video' : 'sesi'} ${selected + 1}`}
                 onSize={setMediaSize}
+                paused={downloading !== null}
               />
             </div>
 
@@ -893,36 +944,95 @@ function ConnectedAlbum({
                     Pratinjau video 360 derajat kualitas penuh siap diunduh.
                   </p>
                   <button
-                    className={styles.download}
+                    className={`${styles.download} ${downloading === 'file' ? styles.downloadActive : ''} ${downloadSaved === 'file' ? styles.downloadDone : ''}`}
                     type="button"
                     disabled={!!downloading}
+                    aria-busy={downloading === 'file'}
                     onClick={() => downloadMedia(false)}
                   >
-                    <Download size={18} />
-                    Unduh Video HD (MP4){videoSizeLabel ? ` · ${videoSizeLabel}` : ''}
+                    {downloading === 'file' && (
+                      <>
+                        <span
+                          className={styles.downloadFill}
+                          aria-hidden="true"
+                          style={{
+                            transform: `scaleX(${Math.max(0.06, (byteProgress?.percent ?? 8) / 100)})`,
+                          }}
+                        />
+                        <span className={styles.downloadSheen} aria-hidden="true" />
+                      </>
+                    )}
+                    <span className={styles.downloadContent}>
+                      {downloading === 'file' ? (
+                        <LoaderCircle size={18} className={styles.spinner} aria-hidden="true" />
+                      ) : downloadSaved === 'file' ? (
+                        <Check size={18} aria-hidden="true" />
+                      ) : (
+                        <Download size={18} aria-hidden="true" />
+                      )}
+                      <span>
+                        {downloading === 'file'
+                          ? byteProgress && byteProgress.loaded > 0 && byteProgress.percent !== null
+                            ? `Mengunduh ${byteProgress.percent}% · ${formatFileSize(byteProgress.loaded)}${byteProgress.total ? ` / ${formatFileSize(byteProgress.total)}` : ''}`
+                            : 'Menghubungkan ke server video…'
+                          : downloadSaved === 'file'
+                            ? 'Video tersimpan ke perangkat!'
+                            : `Unduh Video HD (MP4)${videoSizeLabel ? ` · ${videoSizeLabel}` : ''}`}
+                      </span>
+                    </span>
                   </button>
-                  <p className={styles.zipHint} role="status">
-                    Video MP4 kualitas asli akan langsung tersimpan ke perangkatmu.
+                  <p className={styles.zipHint} role="status" aria-live="polite">
+                    {downloading === 'file'
+                      ? 'Sedang mengunduh video HD langsung dari CDN… mohon jangan tutup halaman ini.'
+                      : downloadSaved === 'file'
+                        ? 'Selesai! Cek folder Unduhan / Galeri di perangkatmu.'
+                        : 'Video MP4 kualitas asli diunduh langsung dari CDN ke perangkatmu.'}
                   </p>
                 </>
               ) : (
                 <>
                   <button
-                    className={styles.download}
+                    className={`${styles.download} ${downloading === 'session' ? styles.downloadActive : ''} ${downloadSaved === 'session' ? styles.downloadDone : ''}`}
                     type="button"
                     disabled={!!downloading || mediaCount === 0}
+                    aria-busy={downloading === 'session'}
                     onClick={() => downloadMedia(true)}
                   >
-                    {downloading === 'session' ? (
-                      <LoaderCircle size={18} className={styles.spinner} />
-                    ) : (
-                      <Download size={18} />
+                    {downloading === 'session' && (
+                      <>
+                        <span
+                          className={styles.downloadFill}
+                          aria-hidden="true"
+                          style={{
+                            transform: `scaleX(${Math.max(
+                              0.08,
+                              downloadProgress && downloadProgress.total > 0
+                                ? downloadProgress.current / downloadProgress.total
+                                : 0.12,
+                            )})`,
+                          }}
+                        />
+                        <span className={styles.downloadSheen} aria-hidden="true" />
+                      </>
                     )}
-                    {downloading === 'session'
-                      ? downloadProgress
-                        ? `Mengunduh (${downloadProgress.current}/${downloadProgress.total})…`
-                        : 'Mengunduh semua…'
-                      : `Unduh semua sesi ini (${mediaCount})`}
+                    <span className={styles.downloadContent}>
+                      {downloading === 'session' ? (
+                        <LoaderCircle size={18} className={styles.spinner} aria-hidden="true" />
+                      ) : downloadSaved === 'session' ? (
+                        <Check size={18} aria-hidden="true" />
+                      ) : (
+                        <Download size={18} aria-hidden="true" />
+                      )}
+                      <span>
+                        {downloading === 'session'
+                          ? downloadProgress
+                            ? `Mengunduh (${downloadProgress.current}/${downloadProgress.total})…`
+                            : 'Mengunduh semua…'
+                          : downloadSaved === 'session'
+                            ? 'Semua berkas tersimpan!'
+                            : `Unduh semua sesi ini (${mediaCount})`}
+                      </span>
+                    </span>
                   </button>
                   <div className={styles.fileActions}>
                     <button
@@ -931,14 +1041,22 @@ function ConnectedAlbum({
                       onClick={() => downloadMedia(false)}
                     >
                       {downloading === 'file' ? (
-                        <LoaderCircle size={15} className={styles.spinner} />
+                        <LoaderCircle size={15} className={styles.spinner} aria-hidden="true" />
+                      ) : downloadSaved === 'file' ? (
+                        <Check size={15} aria-hidden="true" />
                       ) : (
-                        <Download size={15} />
+                        <Download size={15} aria-hidden="true" />
                       )}
-                      {downloading === 'file' ? 'Menyiapkan…' : 'Unduh berkas ini'}
+                      {downloading === 'file'
+                        ? byteProgress && byteProgress.percent !== null && byteProgress.loaded > 0
+                          ? `Mengunduh ${byteProgress.percent}%…`
+                          : 'Menyiapkan…'
+                        : downloadSaved === 'file'
+                          ? 'Berkas tersimpan!'
+                          : 'Unduh berkas ini'}
                     </button>
                   </div>
-                  <p className={styles.zipHint} role="status">
+                  <p className={styles.zipHint} role="status" aria-live="polite">
                     {downloading === 'session'
                       ? 'Mengunduh semua berkas satu per satu. Tunggu sebentar, ya…'
                       : photo.sessionComplete

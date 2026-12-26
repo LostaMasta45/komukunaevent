@@ -111,7 +111,7 @@ export const SEMERU_REPTIL_EVENT = {
     },
   ] satisfies ReptileMascot[],
   postDownloadPrompt: {
-    enabled: true,
+    enabled: false,
     whatsappNumber: '6283122866975',
   },
 } as const;
