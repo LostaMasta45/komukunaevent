@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import {
-  ALBUM_URLS,
+  ALBUM_SOURCE_URLS,
   type AlbumData,
   type AlbumPhoto,
   type BoothKind,
@@ -257,24 +257,7 @@ export function parseAlbum(html: string, booth: BoothKind): AlbumData {
   return { booth, title, photos };
 }
 
-async function fetchUpstreamSnapshot(booth: BoothKind): Promise<AlbumSnapshot> {
-  const albumUrl = ALBUM_URLS[booth];
-  if (!albumUrl) {
-    const emptyData: AlbumData = {
-      booth,
-      title:
-        booth === 'videobooth'
-          ? 'Videobooth 360° — Semeru Reptil Land'
-          : 'Photobooth — Semeru Reptil Land',
-      photos: [],
-    };
-    return {
-      data: emptyData,
-      etag: computeAlbumEtag(emptyData),
-      fetchedAt: Date.now(),
-    };
-  }
-
+async function fetchSingleAlbumUrl(albumUrl: string, booth: BoothKind): Promise<AlbumData> {
   const url = `${albumUrl}${albumUrl.includes('?') ? '&' : '?'}_t=${Date.now()}`;
   const response = await fetch(url, {
     cache: 'no-store',
@@ -286,7 +269,57 @@ async function fetchUpstreamSnapshot(booth: BoothKind): Promise<AlbumSnapshot> {
     signal: AbortSignal.timeout(12000),
   });
   if (!response.ok) throw new Error('Album tidak dapat dimuat.');
-  const data = parseAlbum(await response.text(), booth);
+  return parseAlbum(await response.text(), booth);
+}
+
+async function fetchUpstreamSnapshot(booth: BoothKind): Promise<AlbumSnapshot> {
+  const albumUrls = ALBUM_SOURCE_URLS[booth].filter(Boolean);
+  const fallbackTitle =
+    booth === 'videobooth'
+      ? 'Videobooth 360° — Semeru Reptil Land'
+      : 'Photobooth — Semeru Reptil Land';
+
+  if (!albumUrls.length) {
+    const emptyData: AlbumData = {
+      booth,
+      title: fallbackTitle,
+      photos: [],
+    };
+    return {
+      data: emptyData,
+      etag: computeAlbumEtag(emptyData),
+      fetchedAt: Date.now(),
+    };
+  }
+
+  const results = await Promise.allSettled(
+    albumUrls.map((albumUrl) => fetchSingleAlbumUrl(albumUrl, booth)),
+  );
+
+  const succeeded = results
+    .filter((entry): entry is PromiseFulfilledResult<AlbumData> => entry.status === 'fulfilled')
+    .map((entry) => entry.value);
+
+  if (!succeeded.length) {
+    throw new Error('Album tidak dapat dimuat.');
+  }
+
+  const mergedPhotos: AlbumPhoto[] = [];
+  const seenIds = new Set<string>();
+  for (const album of succeeded) {
+    for (const photo of album.photos) {
+      if (seenIds.has(photo.id)) continue;
+      seenIds.add(photo.id);
+      mergedPhotos.push(photo);
+    }
+  }
+
+  const data: AlbumData = {
+    booth,
+    title: succeeded[0]?.title || fallbackTitle,
+    photos: mergedPhotos,
+  };
+
   return {
     data,
     etag: computeAlbumEtag(data),
